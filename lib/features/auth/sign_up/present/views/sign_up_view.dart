@@ -6,7 +6,6 @@ import 'package:gap/gap.dart';
 import 'package:phone_input/phone_input_package.dart';
 
 import '../../../../../core/di/dependency_injection.dart';
-import '../../../../../core/utils/extensions/theme_ext.dart';
 import '../../../../../core/widgets/feedback/app_snackbar.dart';
 import '../../../../../core/widgets/forms/custom_phone_form_field.dart';
 import '../../../auth_sizes.dart';
