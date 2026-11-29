@@ -64,6 +64,11 @@ class SiteContentFields {
       label: 'عنوان المنيو المختصر',
       fallback: 'منيو اليوم المختصر وأسعاره',
     ),
+    SiteContentField(
+      key: 'settlement_title',
+      label: 'عنوان قسم تسوية السمك الخارجي',
+      fallback: 'تسوية السمك الخارجي',
+    ),
   ];
 
   static const all = [
