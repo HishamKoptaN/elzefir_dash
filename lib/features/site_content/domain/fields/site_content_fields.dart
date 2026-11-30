@@ -19,17 +19,12 @@ class SiteContentFields {
     SiteContentField(
       key: 'hero_headline_1',
       label: 'عنوان الواجهة - السطر الأول',
-      fallback: 'طعم البحر',
+      fallback: 'جودة عالية',
     ),
     SiteContentField(
       key: 'hero_headline_2',
       label: 'عنوان الواجهة - السطر الثاني',
-      fallback: 'الأصيل',
-    ),
-    SiteContentField(
-      key: 'hero_headline_3',
-      label: 'عنوان الواجهة - السطر الثالث',
-      fallback: 'أجود ما في البحر',
+      fallback: 'بأسعار اقتصادية',
     ),
     SiteContentField(
       key: 'hero_cta_order',
