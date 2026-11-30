@@ -14,7 +14,7 @@ class SiteContentFields {
     SiteContentField(
       key: 'hero_eyebrow_tagline',
       label: 'عبارة الواجهة العلوية',
-      fallback: 'طازج يومياً',
+      fallback: 'السمك على أصوله • طازج يومياً • جودة عالية بأسعار اقتصادية',
     ),
     SiteContentField(
       key: 'hero_headline_1',
@@ -63,6 +63,16 @@ class SiteContentFields {
       key: 'prices_title',
       label: 'عنوان المنيو المختصر',
       fallback: 'منيو اليوم المختصر وأسعاره',
+    ),
+    SiteContentField(
+      key: 'settlement_title',
+      label: 'عنوان قسم تسوية السمك الخارجي',
+      fallback: 'تسوية السمك الخارجي',
+    ),
+    SiteContentField(
+      key: 'settlement_price_note',
+      label: 'توضيح سعر قسم التسوية',
+      fallback: 'السعر للكيلو',
     ),
   ];
 
