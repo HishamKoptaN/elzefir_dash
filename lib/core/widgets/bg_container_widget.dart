@@ -22,7 +22,7 @@ class BgContainerWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      width: width,
+      width: width ?? double.infinity,
       height: height,
       margin: margin,
       padding: EdgeInsets.symmetric(vertical: 20.h, horizontal: 20.w),
