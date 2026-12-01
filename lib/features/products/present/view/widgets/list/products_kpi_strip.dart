@@ -28,8 +28,7 @@ class ProductsKpiStrip extends StatelessWidget {
     if (prices.isEmpty) {
       return '—';
     }
-    final average =
-        prices.reduce((sum, price) => sum + price) / prices.length;
+    final average = prices.reduce((sum, price) => sum + price) / prices.length;
     return formatCurrency(value: average.toStringAsFixed(2));
   }
 
@@ -37,38 +36,53 @@ class ProductsKpiStrip extends StatelessWidget {
   Widget build(BuildContext context) {
     return Padding(
       padding: .fromLTRB(16.w, 4.h, 16.w, 8.h),
-      child: Row(
-        children: [
-          Expanded(
-            child: _KpiCard(
-              icon: Icons.inventory_2_outlined,
-              tint: context.colorScheme.primary,
-              label: 'إجمالي المنتجات',
-              value: '${products.length}',
-              unit: 'منتج',
-            ),
-          ),
-          SizedBox(width: 10.w),
-          Expanded(
-            child: _KpiCard(
-              icon: Icons.grid_view_rounded,
-              tint: context.colorScheme.secondary,
-              label: 'التصنيفات',
-              value: '$categoryCount',
-              unit: 'تصنيف',
-            ),
-          ),
-          SizedBox(width: 10.w),
-          Expanded(
-            child: _KpiCard(
-              icon: Icons.payments_outlined,
-              tint: context.colorScheme.tertiary,
-              label: 'متوسط السعر',
-              value: _averagePriceLabel,
-              unit: appCurrency,
-            ),
-          ),
-        ],
+      child: LayoutBuilder(
+        builder: (context, constraints) {
+          final width = constraints.maxWidth;
+          final gap = 10.w;
+          final columns = width < 600
+              ? 1
+              : width < 1024
+              ? 2
+              : 3;
+          final childWidth = (width - gap * (columns - 1)) / columns;
+          return Wrap(
+            spacing: gap,
+            runSpacing: gap,
+            children: [
+              SizedBox(
+                width: childWidth,
+                child: _KpiCard(
+                  icon: Icons.inventory_2_outlined,
+                  tint: context.colorScheme.primary,
+                  label: 'إجمالي المنتجات',
+                  value: '${products.length}',
+                  unit: 'منتج',
+                ),
+              ),
+              SizedBox(
+                width: childWidth,
+                child: _KpiCard(
+                  icon: Icons.grid_view_rounded,
+                  tint: context.colorScheme.secondary,
+                  label: 'التصنيفات',
+                  value: '$categoryCount',
+                  unit: 'تصنيف',
+                ),
+              ),
+              SizedBox(
+                width: childWidth,
+                child: _KpiCard(
+                  icon: Icons.payments_outlined,
+                  tint: context.colorScheme.tertiary,
+                  label: 'متوسط السعر',
+                  value: _averagePriceLabel,
+                  unit: appCurrency,
+                ),
+              ),
+            ],
+          );
+        },
       ),
     );
   }
@@ -117,9 +131,7 @@ class _KpiCard extends StatelessWidget {
                   maxLines: 1,
                   overflow: .ellipsis,
                   style: context.textTheme.labelMedium?.copyWith(
-                    color: context.colorScheme.onSurface.withValues(
-                      alpha: 0.6,
-                    ),
+                    color: context.colorScheme.onSurface.withValues(alpha: 0.6),
                   ),
                 ),
               ),
