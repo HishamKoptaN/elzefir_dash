@@ -70,7 +70,7 @@ class _HomeViewState extends State<HomeView> {
   @override
   Widget build(BuildContext context) {
     final canGoBack = context.canPop();
-    final isWide = MediaQuery.sizeOf(context).width >= 600;
+    final isWide = MediaQuery.sizeOf(context).width >= 1024;
     return Scaffold(
       appBar: AppBar(
         title: canGoBack
@@ -95,12 +95,13 @@ class _HomeViewState extends State<HomeView> {
             BlocBuilder<NotificationsBloc, NotificationsState>(
               bloc: getIt<NotificationsBloc>(),
               builder: (context, state) {
-                final unread = state.mapOrNull(
-                          loaded: (s) {
-                            return s.unreadCount;
-                          },
-                        ) ??
-                        0;
+                final unread =
+                    state.mapOrNull(
+                      loaded: (s) {
+                        return s.unreadCount;
+                      },
+                    ) ??
+                    0;
                 return IconButton(
                   tooltip: 'الإشعارات',
                   onPressed: () {
@@ -135,7 +136,14 @@ class _HomeViewState extends State<HomeView> {
                     thickness: 1,
                     color: context.colorScheme.outline,
                   ),
-                  Expanded(child: widget.child),
+                  Expanded(
+                    child: Center(
+                      child: ConstrainedBox(
+                        constraints: const BoxConstraints(maxWidth: 1200),
+                        child: widget.child,
+                      ),
+                    ),
+                  ),
                 ],
               )
             : widget.child,

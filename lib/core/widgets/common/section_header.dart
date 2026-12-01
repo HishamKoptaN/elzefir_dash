@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
-
 class SectionHeader extends StatelessWidget {
   const SectionHeader({
     super.key,
@@ -33,7 +32,7 @@ class SectionHeader extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      width: 1400.w,
+      width: width ?? double.infinity,
       height: height.h,
       padding: padding,
       decoration: BoxDecoration(
