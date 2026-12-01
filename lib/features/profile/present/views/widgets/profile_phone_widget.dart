@@ -29,7 +29,7 @@ class ProfilePhoneWidget extends StatelessWidget {
       children: [
         Container(
           height: 150.h,
-          width: 1116.w,
+          width: double.infinity,
           decoration: BoxDecoration(color: Color(0xFFFFFFFF)),
           child: Theme(
             data: Theme.of(context).copyWith(

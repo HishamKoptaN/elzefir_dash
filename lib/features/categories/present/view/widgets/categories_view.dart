@@ -6,6 +6,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
 import 'package:alzefr_dash/core/di/dependency_injection.dart';
 import 'package:alzefr_dash/core/widgets/feedback/app_snackbar.dart';
+
 import '../../blocs/bloc/categories_bloc.dart';
 import '../upsert_category_view.dart';
 import 'categories_header.dart';
@@ -55,54 +56,57 @@ class _CategoriesViewState extends State<CategoriesView> {
             final query = _query.trim().toLowerCase();
             final filtered = query.isEmpty
                 ? items
-                : items
-                      .where((item) {
-                        return item.name.toLowerCase().contains(query);
-                      })
-                      .toList();
-            return Column(
-              children: [
-                CategoriesHeader(
-                  count: items.length,
-                  onAdd: () {
-                    return _openUpsert(context);
-                  },
+                : items.where((item) {
+                    return item.name.toLowerCase().contains(query);
+                  }).toList();
+            return Center(
+              child: ConstrainedBox(
+                constraints: const BoxConstraints(maxWidth: 1200),
+                child: Column(
+                  children: [
+                    CategoriesHeader(
+                      count: items.length,
+                      onAdd: () {
+                        return _openUpsert(context);
+                      },
+                    ),
+                    if (items.isNotEmpty) CategoriesKpiStrip(categories: items),
+                    if (items.isNotEmpty)
+                      CategoriesSearchField(
+                        onChanged: (value) {
+                          setState(() {
+                            _query = value;
+                          });
+                        },
+                      ),
+                    Expanded(
+                      child: items.isEmpty
+                          ? EmptyWidget(
+                              icon: Icons.category_outlined,
+                              text: 'لا توجد تصنيفات بعد',
+                              hint: 'أنشئ تصنيفات مثل "وجبات رئيسية" و"مشروبات" لتنظيم المنيو',
+                              actionText: 'إضافة تصنيف',
+                              onAction: () {
+                                return _openUpsert(context);
+                              },
+                            )
+                          : filtered.isEmpty
+                          ? const EmptyWidget(
+                              icon: Icons.search_off_rounded,
+                              text: 'لا توجد نتائج لبحثك',
+                              hint: 'جرّب كلمة بحث أخرى أو امسح البحث لعرض كل التصنيفات',
+                            )
+                          : ListView.builder(
+                              padding: .fromLTRB(0, 4.h, 0, 24.h),
+                              itemCount: filtered.length,
+                              itemBuilder: (context, index) {
+                                return CategoryCard(category: filtered[index]);
+                              },
+                            ),
+                    ),
+                  ],
                 ),
-                if (items.isNotEmpty) CategoriesKpiStrip(categories: items),
-                if (items.isNotEmpty)
-                  CategoriesSearchField(
-                    onChanged: (value) {
-                      setState(() {
-                        _query = value;
-                      });
-                    },
-                  ),
-                Expanded(
-                  child: items.isEmpty
-                      ? EmptyWidget(
-                          icon: Icons.category_outlined,
-                          text: 'لا توجد تصنيفات بعد',
-                          hint: 'أنشئ تصنيفات مثل "وجبات رئيسية" و"مشروبات" لتنظيم المنيو',
-                          actionText: 'إضافة تصنيف',
-                          onAction: () {
-                            return _openUpsert(context);
-                          },
-                        )
-                      : filtered.isEmpty
-                      ? const EmptyWidget(
-                          icon: Icons.search_off_rounded,
-                          text: 'لا توجد نتائج لبحثك',
-                          hint: 'جرّب كلمة بحث أخرى أو امسح البحث لعرض كل التصنيفات',
-                        )
-                      : ListView.builder(
-                          padding: .fromLTRB(0, 4.h, 0, 24.h),
-                          itemCount: filtered.length,
-                          itemBuilder: (context, index) {
-                            return CategoryCard(category: filtered[index]);
-                          },
-                        ),
-                ),
-              ],
+              ),
             );
           },
           failure: (error) {

@@ -9,7 +9,7 @@ import 'package:skeletonizer/skeletonizer.dart';
 import '../../../../core/di/dependency_injection.dart';
 import '../../../../core/utils/extensions/theme_ext.dart';
 import '../../../../core/routing/utils/navigation_service.dart';
-import '../../../../core/utils/extensions/device_type_extension.dart';
+
 import '../../../../core/widgets/bg_container_widget.dart';
 import '../../../../core/widgets/contact_field_widget.dart';
 import '../../../../core/widgets/feedback/app_snackbar.dart';
@@ -81,163 +81,180 @@ class _ProfileViewState extends State<ProfileView> {
             final isSaveDisabled =
                 isSaving || (state.updatedProfile != null && !canSubmit);
             return SingleChildScrollView(
+              padding: EdgeInsets.symmetric(horizontal: 16.w),
               child: Skeletonizer(
                 enabled: state.isLoading,
-                child: Column(
-                  spacing: 25.h,
-                  children: [
-                    ProfileCardWidget(
-                      name:
-                          state.updatedProfile?.name?.value ??
-                          state.profile.name?.value ??
-                          'غير محدد',
-                      username:
-                          state.updatedProfile?.username?.value ??
-                          state.profile.username?.value ??
-                          'غير محدد',
-                      imageUrl: state.profile.avatar?.toString(),
-                      selectedImage: state.updatedProfile?.selectedImage,
-                      isEditing: state.updatedProfile != null,
-                      onNameChanged: (value) {
-                        getIt<ProfileBloc>().add(
-                          ProfileEvent.dataChanged(
-                            updatedProfile: state.updatedProfile!.copyWith(
-                              name: GenericFormInput.dirty(value: value),
-                            ),
-                          ),
-                        );
-                      },
-                      onUserNameChanged: (value) {
-                        getIt<ProfileBloc>().add(
-                          ProfileEvent.dataChanged(
-                            updatedProfile: state.updatedProfile!.copyWith(
-                              username: UsernameFormInput.dirty(value),
-                            ),
-                          ),
-                        );
-                      },
-                      onImageSelected: () async {
-                        getIt<ProfileBloc>().add(
-                          ProfileEvent.dataChanged(
-                            updatedProfile: state.profile.copyWith(
-                              selectedImage: await _selectImage(),
-                            ),
-                          ),
-                        );
-                      },
-                    ),
-                    BgContainerWidget(
-                      width: context.isDesk ? 1116.w : double.infinity,
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        spacing: 20.h,
-                        children: [
-                          Row(
-                            children: [
-                              Text(
-                                'بيانات الاتصال',
-                                style: context.textTheme.titleLarge?.copyWith(
-                                  color: context.colorScheme.onSurface,
+                child: Center(
+                  child: ConstrainedBox(
+                    constraints: const BoxConstraints(maxWidth: 900),
+                    child: Column(
+                      spacing: 25.h,
+                      children: [
+                        ProfileCardWidget(
+                          name:
+                              state.updatedProfile?.name?.value ??
+                              state.profile.name?.value ??
+                              'غير محدد',
+                          username:
+                              state.updatedProfile?.username?.value ??
+                              state.profile.username?.value ??
+                              'غير محدد',
+                          imageUrl: state.profile.avatar?.toString(),
+                          selectedImage: state.updatedProfile?.selectedImage,
+                          isEditing: state.updatedProfile != null,
+                          onNameChanged: (value) {
+                            getIt<ProfileBloc>().add(
+                              ProfileEvent.dataChanged(
+                                updatedProfile: state.updatedProfile!.copyWith(
+                                  name: GenericFormInput.dirty(value: value),
                                 ),
                               ),
-                            ],
-                          ),
-                          ProfilePhoneWidget(
-                            profile: state.profile,
-                            updatedProfile: state.updatedProfile,
-                          ),
-                          if (state.updatedProfile == null)
-                            ContactFieldWidget(
-                              title: 'البريد الإلكتروني',
-                              value: state.profile.email ?? '',
-                              isEditing: state.updatedProfile != null,
-                              onChanged: (value) {
-                                getIt<ProfileBloc>().add(
-                                  ProfileEvent.dataChanged(
-                                    updatedProfile: state.updatedProfile!
-                                        .copyWith(email: value),
-                                  ),
-                                );
-                              },
-                            ),
-                          ContactFieldWidget(
-                            title: 'كلمة المرور',
-                            value: '******************',
-                            showButton: true,
-                            buttonText: 'تغير كلمة المرور',
-                            onButtonPressed: () {
-                              NavigationService.pushNamed(
-                                context: context,
-                                routeName: ResetPassView.routeName,
-                              );
-                            },
-                          ),
-                          Row(
-                            mainAxisAlignment: MainAxisAlignment.center,
-                            spacing: 25.w,
+                            );
+                          },
+                          onUserNameChanged: (value) {
+                            getIt<ProfileBloc>().add(
+                              ProfileEvent.dataChanged(
+                                updatedProfile: state.updatedProfile!.copyWith(
+                                  username: UsernameFormInput.dirty(value),
+                                ),
+                              ),
+                            );
+                          },
+                          onImageSelected: () async {
+                            getIt<ProfileBloc>().add(
+                              ProfileEvent.dataChanged(
+                                updatedProfile: state.profile.copyWith(
+                                  selectedImage: await _selectImage(),
+                                ),
+                              ),
+                            );
+                          },
+                        ),
+                        BgContainerWidget(
+                          width: double.infinity,
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            spacing: 20.h,
                             children: [
-                              Directionality(
-                                textDirection: TextDirection.ltr,
-                                child: FilledButton.icon(
-                                  style: FilledButton.styleFrom(
-                                    backgroundColor: isSaveDisabled
-                                        ? context.colorScheme.onSurface
-                                              .withValues(alpha: 0.12)
-                                        : context.colorScheme.primary,
-                                    foregroundColor: isSaveDisabled
-                                        ? context.colorScheme.onSurface
-                                        : null,
-                                  ),
-                                  onPressed: isSaveDisabled
-                                      ? null
-                                      : () {
-                                          if (state.updatedProfile == null) {
-                                            getIt<ProfileBloc>().add(
-                                              ProfileEvent.dataChanged(
-                                                updatedProfile: state.profile,
-                                              ),
-                                            );
-                                            return;
-                                          }
-                                          getIt<ProfileBloc>().add(
-                                            ProfileEvent.updateProfile(),
-                                          );
-                                        },
-                                  icon: state.updatedProfile == null
-                                      ? Icon(Icons.edit_rounded, size: 18.r)
-                                      : Icon(Icons.check_rounded, size: 18.r),
-                                  label:
-                                      state.formzSubmissionStatus.isInProgress
-                                      ? const CircularProgressIndicator()
-                                      : Text(
-                                          state.updatedProfile == null
-                                              ? 'تعديل'
-                                              : 'حفظ التغييرات',
-                                          style: context.textTheme.labelLarge,
+                              Row(
+                                children: [
+                                  Text(
+                                    'بيانات الاتصال',
+                                    style: context.textTheme.titleLarge
+                                        ?.copyWith(
+                                          color: context.colorScheme.onSurface,
                                         ),
-                                ),
+                                  ),
+                                ],
                               ),
-                              if (state.updatedProfile != null)
-                                OutlinedButton(
-                                  onPressed: () {
+                              ProfilePhoneWidget(
+                                profile: state.profile,
+                                updatedProfile: state.updatedProfile,
+                              ),
+                              if (state.updatedProfile == null)
+                                ContactFieldWidget(
+                                  title: 'البريد الإلكتروني',
+                                  value: state.profile.email ?? '',
+                                  isEditing: state.updatedProfile != null,
+                                  onChanged: (value) {
                                     getIt<ProfileBloc>().add(
-                                      const ProfileEvent.dataChanged(
-                                        updatedProfile: null,
+                                      ProfileEvent.dataChanged(
+                                        updatedProfile: state.updatedProfile!
+                                            .copyWith(email: value),
                                       ),
                                     );
                                   },
-                                  child: Text(
-                                    'إلغاء',
-                                    style: context.textTheme.labelLarge
-                                        ?.copyWith(fontWeight: FontWeight.w600),
-                                  ),
                                 ),
+                              ContactFieldWidget(
+                                title: 'كلمة المرور',
+                                value: '******************',
+                                showButton: true,
+                                buttonText: 'تغير كلمة المرور',
+                                onButtonPressed: () {
+                                  NavigationService.pushNamed(
+                                    context: context,
+                                    routeName: ResetPassView.routeName,
+                                  );
+                                },
+                              ),
+                              Row(
+                                mainAxisAlignment: MainAxisAlignment.center,
+                                spacing: 25.w,
+                                children: [
+                                  Directionality(
+                                    textDirection: TextDirection.ltr,
+                                    child: FilledButton.icon(
+                                      style: FilledButton.styleFrom(
+                                        backgroundColor: isSaveDisabled
+                                            ? context.colorScheme.onSurface
+                                                  .withValues(alpha: 0.12)
+                                            : context.colorScheme.primary,
+                                        foregroundColor: isSaveDisabled
+                                            ? context.colorScheme.onSurface
+                                            : null,
+                                      ),
+                                      onPressed: isSaveDisabled
+                                          ? null
+                                          : () {
+                                              if (state.updatedProfile ==
+                                                  null) {
+                                                getIt<ProfileBloc>().add(
+                                                  ProfileEvent.dataChanged(
+                                                    updatedProfile:
+                                                        state.profile,
+                                                  ),
+                                                );
+                                                return;
+                                              }
+                                              getIt<ProfileBloc>().add(
+                                                ProfileEvent.updateProfile(),
+                                              );
+                                            },
+                                      icon: state.updatedProfile == null
+                                          ? Icon(Icons.edit_rounded, size: 18.r)
+                                          : Icon(
+                                              Icons.check_rounded,
+                                              size: 18.r,
+                                            ),
+                                      label:
+                                          state
+                                              .formzSubmissionStatus
+                                              .isInProgress
+                                          ? const CircularProgressIndicator()
+                                          : Text(
+                                              state.updatedProfile == null
+                                                  ? 'تعديل'
+                                                  : 'حفظ التغييرات',
+                                              style:
+                                                  context.textTheme.labelLarge,
+                                            ),
+                                    ),
+                                  ),
+                                  if (state.updatedProfile != null)
+                                    OutlinedButton(
+                                      onPressed: () {
+                                        getIt<ProfileBloc>().add(
+                                          const ProfileEvent.dataChanged(
+                                            updatedProfile: null,
+                                          ),
+                                        );
+                                      },
+                                      child: Text(
+                                        'إلغاء',
+                                        style: context.textTheme.labelLarge
+                                            ?.copyWith(
+                                              fontWeight: FontWeight.w600,
+                                            ),
+                                      ),
+                                    ),
+                                ],
+                              ),
                             ],
                           ),
-                        ],
-                      ),
+                        ),
+                      ],
                     ),
-                  ],
+                  ),
                 ),
               ),
             );

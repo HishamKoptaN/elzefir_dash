@@ -19,38 +19,53 @@ class CategoriesKpiStrip extends StatelessWidget {
     final withoutImage = categories.length - withImage;
     return Padding(
       padding: .fromLTRB(16.w, 4.h, 16.w, 8.h),
-      child: Row(
-        children: [
-          Expanded(
-            child: _KpiCard(
-              icon: Icons.grid_view_rounded,
-              tint: context.colorScheme.primary,
-              label: 'إجمالي التصنيفات',
-              value: '${categories.length}',
-              unit: 'قسم',
-            ),
-          ),
-          SizedBox(width: 10.w),
-          Expanded(
-            child: _KpiCard(
-              icon: Icons.image_rounded,
-              tint: context.colorScheme.secondary,
-              label: 'بصور',
-              value: '$withImage',
-              unit: 'تصنيف',
-            ),
-          ),
-          SizedBox(width: 10.w),
-          Expanded(
-            child: _KpiCard(
-              icon: Icons.image_not_supported_outlined,
-              tint: context.colorScheme.tertiary,
-              label: 'بدون صورة',
-              value: '$withoutImage',
-              unit: 'تصنيف',
-            ),
-          ),
-        ],
+      child: LayoutBuilder(
+        builder: (context, constraints) {
+          final width = constraints.maxWidth;
+          final gap = 10.w;
+          final columns = width < 600
+              ? 1
+              : width < 1024
+              ? 2
+              : 3;
+          final childWidth = (width - gap * (columns - 1)) / columns;
+          return Wrap(
+            spacing: gap,
+            runSpacing: gap,
+            children: [
+              SizedBox(
+                width: childWidth,
+                child: _KpiCard(
+                  icon: Icons.grid_view_rounded,
+                  tint: context.colorScheme.primary,
+                  label: 'إجمالي التصنيفات',
+                  value: '${categories.length}',
+                  unit: 'قسم',
+                ),
+              ),
+              SizedBox(
+                width: childWidth,
+                child: _KpiCard(
+                  icon: Icons.image_rounded,
+                  tint: context.colorScheme.secondary,
+                  label: 'بصور',
+                  value: '$withImage',
+                  unit: 'تصنيف',
+                ),
+              ),
+              SizedBox(
+                width: childWidth,
+                child: _KpiCard(
+                  icon: Icons.image_not_supported_outlined,
+                  tint: context.colorScheme.tertiary,
+                  label: 'بدون صورة',
+                  value: '$withoutImage',
+                  unit: 'تصنيف',
+                ),
+              ),
+            ],
+          );
+        },
       ),
     );
   }
@@ -99,9 +114,7 @@ class _KpiCard extends StatelessWidget {
                   maxLines: 1,
                   overflow: .ellipsis,
                   style: context.textTheme.labelMedium?.copyWith(
-                    color: context.colorScheme.onSurface.withValues(
-                      alpha: 0.6,
-                    ),
+                    color: context.colorScheme.onSurface.withValues(alpha: 0.6),
                   ),
                 ),
               ),

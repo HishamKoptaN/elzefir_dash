@@ -4,7 +4,7 @@ import 'package:universal_io/io.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:gap/gap.dart';
-import '../../../../../core/utils/extensions/device_type_extension.dart';
+
 import '../../../../../core/utils/storage_url.dart';
 import '../../../../../core/utils/extensions/theme_ext.dart';
 import '../../../../../core/widgets/camera_button_widget.dart';
@@ -33,57 +33,64 @@ class ProfileCardWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      height: 320.h,
-      width: context.isDesk ? 1116.w : double.infinity,
-      padding: EdgeInsets.symmetric(horizontal: 20.w),
-      margin: EdgeInsets.only(top: 25.h),
-      decoration: BoxDecoration(
-        color: context.colorScheme.surface,
-        borderRadius: .circular(16.r),
-        border: Border.all(color: context.colorScheme.outline),
-        boxShadow: [
-          BoxShadow(
-            color: Colors.black.withValues(alpha: 0.05),
-            offset: const Offset(0, 4),
-            blurRadius: 20,
-            spreadRadius: 0,
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        final isWide = constraints.maxWidth >= 1024;
+        return Container(
+          height: 320.h,
+          width: double.infinity,
+          padding: EdgeInsets.symmetric(horizontal: 20.w),
+          margin: EdgeInsets.only(top: 25.h),
+          decoration: BoxDecoration(
+            color: context.colorScheme.surface,
+            borderRadius: .circular(16.r),
+            border: Border.all(color: context.colorScheme.outline),
+            boxShadow: [
+              BoxShadow(
+                color: Colors.black.withValues(alpha: 0.05),
+                offset: const Offset(0, 4),
+                blurRadius: 20,
+                spreadRadius: 0,
+              ),
+            ],
           ),
-        ],
-      ),
-      child: context.isDesk
-          ? Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              crossAxisAlignment: CrossAxisAlignment.center,
-              children: [
-                avatar(context),
-                Gap(7.5.w),
-                DataWidget(
-                  isEditing: isEditing,
-                  name: name,
-                  onNameChanged: onNameChanged,
-                  username: username,
-                  onUserNameChanged: onUserNameChanged,
+          child: isWide
+              ? Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  crossAxisAlignment: CrossAxisAlignment.center,
+                  children: [
+                    avatar(context),
+                    Gap(7.5.w),
+                    DataWidget(
+                      isWide: isWide,
+                      isEditing: isEditing,
+                      name: name,
+                      onNameChanged: onNameChanged,
+                      username: username,
+                      onUserNameChanged: onUserNameChanged,
+                    ),
+                    const Spacer(),
+                  ],
+                )
+              : Column(
+                  mainAxisAlignment: .spaceEvenly,
+                  crossAxisAlignment: .center,
+                  spacing: 5.h,
+                  children: [
+                    Gap(5.h),
+                    avatar(context),
+                    DataWidget(
+                      isWide: isWide,
+                      isEditing: isEditing,
+                      name: name,
+                      onNameChanged: onNameChanged,
+                      username: username,
+                      onUserNameChanged: onUserNameChanged,
+                    ),
+                  ],
                 ),
-                Spacer(),
-              ],
-            )
-          : Column(
-              mainAxisAlignment: .spaceEvenly,
-              crossAxisAlignment: .center,
-              spacing: 5.h,
-              children: [
-                Gap(5.h),
-                avatar(context),
-                DataWidget(
-                  isEditing: isEditing,
-                  name: name,
-                  onNameChanged: onNameChanged,
-                  username: username,
-                  onUserNameChanged: onUserNameChanged,
-                ),
-              ],
-            ),
+        );
+      },
     );
   }
 
@@ -165,6 +172,7 @@ class ProfileCardWidget extends StatelessWidget {
 class DataWidget extends StatelessWidget {
   const DataWidget({
     super.key,
+    required this.isWide,
     required this.isEditing,
     required this.name,
     required this.onNameChanged,
@@ -172,6 +180,7 @@ class DataWidget extends StatelessWidget {
     required this.onUserNameChanged,
   });
 
+  final bool isWide;
   final bool isEditing;
   final String name;
   final Function(String)? onNameChanged;
@@ -182,7 +191,7 @@ class DataWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     return Expanded(
       child: Column(
-        crossAxisAlignment: context.isDesk ? .start : .center,
+        crossAxisAlignment: isWide ? .start : .center,
         mainAxisSize: MainAxisSize.min,
         spacing: isEditing ? 10.h : 0.h,
         children: [

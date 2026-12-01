@@ -3,8 +3,9 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:gap/gap.dart';
 import 'package:skeletonizer/skeletonizer.dart';
+
 import '../../../../../core/di/dependency_injection.dart';
-import '../../../../../core/utils/extensions/device_type_extension.dart';
+
 import '../../../../../core/utils/extensions/responsive_icon_extension.dart';
 import '../../../../../core/utils/extensions/theme_ext.dart';
 import '../../../../../core/widgets/feedback/empty_widget.dart';
@@ -142,7 +143,9 @@ class RestaurantAppBar extends StatelessWidget implements PreferredSizeWidget {
             Positioned(
               top: iconPosition.dy + 75.h,
               left: 20.w,
-              width: context.isDesk ? 450.w : 1700.w,
+              width: (MediaQuery.sizeOf(context).width - 32)
+                  .clamp(280.0, 450.0)
+                  .toDouble(),
               child: Material(
                 child: ConstrainedBox(
                   constraints: BoxConstraints(
@@ -153,9 +156,8 @@ class RestaurantAppBar extends StatelessWidget implements PreferredSizeWidget {
                     decoration: BoxDecoration(
                       color: Theme.of(context).colorScheme.surface,
                       border: Border.all(
-                        color: Theme.of(
-                          context,
-                        ).colorScheme.onSurface.withValues(alpha: 0.1),
+                        color: Theme.of(context).colorScheme.onSurface
+                            .withValues(alpha: 0.1),
                       ),
                     ),
                     child: SingleChildScrollView(
