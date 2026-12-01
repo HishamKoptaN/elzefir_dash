@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+
 import 'core/di/dependency_injection.dart';
 import 'core/routing/app_router.dart';
 import 'core/theme/app_theme.dart';
@@ -59,18 +60,5 @@ class AlzafrDash extends StatelessWidget {
         );
       },
     );
-  }
-}
-
-enum DeviceType { mobile, tablet, desktop }
-
-DeviceType getDeviceType(BoxConstraints constraints) {
-  double width = constraints.maxWidth;
-  if (width >= 1024) {
-    return DeviceType.desktop;
-  } else if (width >= 600) {
-    return DeviceType.tablet;
-  } else {
-    return DeviceType.mobile;
   }
 }

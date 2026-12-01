@@ -1,23 +1,20 @@
 import 'package:flutter/material.dart';
 
-class Breakpoints {
-  static const double mobile = 500;
-  static const double tablet = 1200;
-}
-
-enum DeviceType { mobile, tablet, desktop }
+import '../../responsive/app_breakpoints.dart';
+import '../../responsive/device_helper.dart' show DeviceType;
 
 DeviceType getDeviceType(BuildContext context) {
   final width = MediaQuery.of(context).size.width;
-  if (width < Breakpoints.mobile) return DeviceType.mobile;
-  if (width < Breakpoints.tablet) return DeviceType.tablet;
-  return DeviceType.desktop;
+  return _typeFromWidth(width);
 }
 
 DeviceType getDeviceTypeFromConstraints(BoxConstraints constraints) {
-  final width = constraints.maxWidth;
-  if (width < Breakpoints.mobile) return DeviceType.mobile;
-  if (width < Breakpoints.tablet) return DeviceType.tablet;
+  return _typeFromWidth(constraints.maxWidth);
+}
+
+DeviceType _typeFromWidth(double width) {
+  if (width < Breakpoints.tabletMin) return DeviceType.mobile;
+  if (width < Breakpoints.desktopMin) return DeviceType.tablet;
   return DeviceType.desktop;
 }
 
@@ -51,17 +48,18 @@ class AdaptiveValue<T> {
   });
 
   T build() => responsiveValue(
-        context: context,
-        mobile: mobile,
-        tablet: tablet,
-        desktop: desktop,
-      );
+    context: context,
+    mobile: mobile,
+    tablet: tablet,
+    desktop: desktop,
+  );
 }
 
 bool isLandscape(BuildContext context) =>
     MediaQuery.of(context).orientation == Orientation.landscape;
 bool isPortrait(BuildContext context) =>
     MediaQuery.of(context).orientation == Orientation.portrait;
+
 class AdaptiveLayout extends StatelessWidget {
   const AdaptiveLayout({
     super.key,
