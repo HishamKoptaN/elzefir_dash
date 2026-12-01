@@ -5,31 +5,23 @@ import '../../core/utils/device_helper.dart';
 
 class AuthSizes {
   static double fieldWidth(BuildContext context) {
-    return AppResponsive.responsive(
-      context,
-      mobile: MediaQuery.of(context).size.width * .9,
-      tablet: 600.w,
-      desktop: 600.w,
-    );
+    final width = MediaQuery.sizeOf(context).width;
+    if (width < Breakpoints.tabletMin) return width * .9;
+    return 600;
   }
 
   static double fieldHeight(BuildContext context) {
-    return AppResponsive.responsive(
-      context,
-      mobile: 65.h,
-      tablet: 65.h,
-      desktop: 65.h,
-    );
+    return 65.h;
   }
 
   static double buttonWidth(BuildContext context) {
     final width = MediaQuery.of(context).size.width;
 
-    if (width < 600) {
+    if (width < Breakpoints.tabletMin) {
       return double.infinity;
     }
 
-    if (width < 1024) {
+    if (width < Breakpoints.desktopMin) {
       return 500;
     }
 

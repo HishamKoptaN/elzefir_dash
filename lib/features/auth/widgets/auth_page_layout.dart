@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:gap/gap.dart';
+
 import '../../../core/utils/extensions/theme_ext.dart';
 
 class AuthPageLayout extends StatelessWidget {
@@ -19,25 +20,29 @@ class AuthPageLayout extends StatelessWidget {
       color: context.colorScheme.surface,
       child: Center(
         child: SingleChildScrollView(
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.center,
-            crossAxisAlignment: CrossAxisAlignment.center,
-            children: [
-              // Image.asset(
-              //   'assets/logos/logo_solid.png',
-              //   scale: AppResponsive.responsive(
-              //     context,
-              //     mobile: 1.2,
-              //     tablet: 1,
-              //     desktop: 1,
-              //   ),
-              // ),
-              Gap(50.h),
-              AuthTitleWidget(title: title),
-              Gap(50.h),
-              form,
-              ?bottomWidget,
-            ],
+          padding: EdgeInsets.symmetric(horizontal: 16.w),
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: 640),
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              crossAxisAlignment: CrossAxisAlignment.center,
+              children: [
+                // Image.asset(
+                //   'assets/logos/logo_solid.png',
+                //   scale: AppResponsive.responsive(
+                //     context,
+                //     mobile: 1.2,
+                //     tablet: 1,
+                //     desktop: 1,
+                //   ),
+                // ),
+                Gap(50.h),
+                AuthTitleWidget(title: title),
+                Gap(50.h),
+                form,
+                ?bottomWidget,
+              ],
+            ),
           ),
         ),
       ),
