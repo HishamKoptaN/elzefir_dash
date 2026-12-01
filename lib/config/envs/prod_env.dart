@@ -22,7 +22,7 @@ class ProdEnv implements Env {
   String get vapidKey =>
       'BFGt9-pcSAFclpHVnYRhDrm-rSCnYQvFEiejFU6g39v1RnyQnclua7On4BE1-du0OKu4IgMCMv_GVq07nwS8-HU';
   @override
-  String get dashboardUrl => 'https://elzefir-dash-prod-ab0e1.web.app';
+  String get dashboardUrl => 'https://elzefir-dashboard.web.app';
   @override
   PusherChannelsOptions get pusherChannelsOptions =>
       PusherChannelsOptions.fromCluster(

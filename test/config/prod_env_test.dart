@@ -11,6 +11,6 @@ void main() {
       expect(uri.host, isNotEmpty);
     }
     expect(Uri.parse(env.baseUrl).path, '/api/admin/');
-    expect(Uri.parse(env.dashboardUrl).host, 'elzefir-dash-prod-ab0e1.web.app');
+    expect(Uri.parse(env.dashboardUrl).host, 'elzefir-dashboard.web.app');
   });
 }
