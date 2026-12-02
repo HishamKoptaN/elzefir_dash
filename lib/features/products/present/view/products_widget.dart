@@ -26,7 +26,7 @@ class ProductsWidget extends StatelessWidget {
         return GridView.builder(
           shrinkWrap: shrinkWrap,
           physics: shrinkWrap ? const NeverScrollableScrollPhysics() : null,
-          padding: .fromLTRB(16.w, 4.h, 16.w, 24.h),
+          padding: .fromLTRB(16, 4.h, 16, 24.h),
           itemCount: products.length,
           gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
             crossAxisCount: columns,
@@ -34,7 +34,7 @@ class ProductsWidget extends StatelessWidget {
             // overflowing.
             childAspectRatio: 0.78,
             mainAxisSpacing: 16.h,
-            crossAxisSpacing: 16.w,
+            crossAxisSpacing: 16,
           ),
           itemBuilder: (_, i) {
             return ProductCard(product: products[i]);
