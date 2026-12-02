@@ -29,7 +29,7 @@ class AlzafrDash extends StatelessWidget {
               debugShowCheckedModeBanner: false,
               themeMode: themeMode,
               theme: AppTheme.lightTheme(context),
-              darkTheme: AppTheme.lightTheme(context),
+              darkTheme: AppTheme.darkTheme,
               locale: const Locale('ar'),
               supportedLocales: [Locale('ar', 'EG')],
               localizationsDelegates: const [
@@ -51,7 +51,7 @@ class AlzafrDash extends StatelessWidget {
               builder: (context, child) {
                 return Directionality(
                   textDirection: TextDirection.rtl,
-                  child: child!,
+                  child: child ?? const SizedBox.shrink(),
                 );
               },
               routerConfig: AppRouter.router,
