@@ -25,7 +25,7 @@ class BgContainerWidget extends StatelessWidget {
       width: width ?? double.infinity,
       height: height,
       margin: margin,
-      padding: EdgeInsets.symmetric(vertical: 20.h, horizontal: 20.w),
+      padding: const EdgeInsets.symmetric(vertical: 20, horizontal: 20),
       decoration: BoxDecoration(
         color: context.colorScheme.surface,
         boxShadow: [
