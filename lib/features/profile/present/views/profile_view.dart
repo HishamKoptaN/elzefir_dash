@@ -81,12 +81,12 @@ class _ProfileViewState extends State<ProfileView> {
             final isSaveDisabled =
                 isSaving || (state.updatedProfile != null && !canSubmit);
             return SingleChildScrollView(
-              padding: EdgeInsets.symmetric(horizontal: 16.w),
+              padding: const EdgeInsets.symmetric(horizontal: 16),
               child: Skeletonizer(
                 enabled: state.isLoading,
                 child: Center(
                   child: ConstrainedBox(
-                    constraints: const BoxConstraints(maxWidth: 900),
+                    constraints: const BoxConstraints(maxWidth: 1200),
                     child: Column(
                       spacing: 25.h,
                       children: [
@@ -105,18 +105,26 @@ class _ProfileViewState extends State<ProfileView> {
                           onNameChanged: (value) {
                             getIt<ProfileBloc>().add(
                               ProfileEvent.dataChanged(
-                                updatedProfile: state.updatedProfile!.copyWith(
-                                  name: GenericFormInput.dirty(value: value),
-                                ),
+                                updatedProfile:
+                                    (state.updatedProfile ?? state.profile)
+                                        .copyWith(
+                                          name: GenericFormInput.dirty(
+                                            value: value,
+                                          ),
+                                        ),
                               ),
                             );
                           },
                           onUserNameChanged: (value) {
                             getIt<ProfileBloc>().add(
                               ProfileEvent.dataChanged(
-                                updatedProfile: state.updatedProfile!.copyWith(
-                                  username: UsernameFormInput.dirty(value),
-                                ),
+                                updatedProfile:
+                                    (state.updatedProfile ?? state.profile)
+                                        .copyWith(
+                                          username: UsernameFormInput.dirty(
+                                            value,
+                                          ),
+                                        ),
                               ),
                             );
                           },
@@ -159,8 +167,10 @@ class _ProfileViewState extends State<ProfileView> {
                                   onChanged: (value) {
                                     getIt<ProfileBloc>().add(
                                       ProfileEvent.dataChanged(
-                                        updatedProfile: state.updatedProfile!
-                                            .copyWith(email: value),
+                                        updatedProfile:
+                                            (state.updatedProfile ??
+                                                    state.profile)
+                                                .copyWith(email: value),
                                       ),
                                     );
                                   },
@@ -177,9 +187,10 @@ class _ProfileViewState extends State<ProfileView> {
                                   );
                                 },
                               ),
-                              Row(
-                                mainAxisAlignment: MainAxisAlignment.center,
-                                spacing: 25.w,
+                              Wrap(
+                                alignment: WrapAlignment.center,
+                                spacing: 25,
+                                runSpacing: 12,
                                 children: [
                                   Directionality(
                                     textDirection: TextDirection.ltr,
