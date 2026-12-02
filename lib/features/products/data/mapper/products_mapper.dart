@@ -36,6 +36,7 @@ extension ProductModelMapper on ProductModel {
       priceUnit: priceUnit ?? '',
       isFeatured: isFeatured ?? false,
       isMostRequested: isMostRequested ?? false,
+      available: available ?? true,
       image: image ?? '',
       category: category?.toEntity() ?? CategoryEntity(),
     );
