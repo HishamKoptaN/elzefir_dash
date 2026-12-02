@@ -110,6 +110,7 @@ class ProductsRepoImpl implements ProductsRepo {
       final priceUnit = req.priceUnit?.value.trim() ?? '';
       final isFeatured = req.isFeatured ?? false;
       final isMostRequested = req.isMostRequested ?? false;
+      final available = req.enabled ?? true;
 
       // Only new products need an id; an existing one keeps the id it has.
       final idStart = req.id == null ? await numericIdStartAfter(products) : 1;
@@ -134,6 +135,7 @@ class ProductsRepoImpl implements ProductsRepo {
             // "الأكثر طلباً" badge, so always write them explicitly.
             'isFeatured': isFeatured,
             'isMostRequested': isMostRequested,
+            'available': available,
             if (categoryId != null) 'category_id': categoryId,
             // Keep the previous image when the form was saved without picking one.
             if (image.isNotEmpty) 'image': image,
@@ -152,6 +154,7 @@ class ProductsRepoImpl implements ProductsRepo {
           priceUnit: priceUnit,
           isFeatured: isFeatured,
           isMostRequested: isMostRequested,
+          available: available,
           image: image,
           category: CategoryEntity(id: categoryId ?? 0),
         ),
