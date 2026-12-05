@@ -17,11 +17,11 @@ abstract final class CloudinaryConfig {
   );
   static const String devFolder = String.fromEnvironment(
     'CLOUDINARY_DEV_FOLDER',
-    defaultValue: 'elzefir-dev',
+    defaultValue: 'elzefir/dev',
   );
   static const String prodFolder = String.fromEnvironment(
     'CLOUDINARY_PROD_FOLDER',
-    defaultValue: 'elzefir-prod',
+    defaultValue: 'elzefir/prod',
   );
 
   static bool get isConfigured => cloudName.isNotEmpty;
