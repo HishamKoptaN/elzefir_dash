@@ -1,7 +1,10 @@
 import 'package:form_inputs/form_inputs.dart';
 import 'package:injectable/injectable.dart';
 import '../../../../core/errors/models/error_info.dart';
+import '../../../../core/config/cloudinary_config.dart';
+import '../../../../core/di/dependency_injection.dart';
 import '../../../../core/networking/api_result.dart';
+import '../../../../core/services/cloudinary_image_uploader.dart';
 import '../../../../core/utils/image_file_extension.dart';
 import '../entities/categories_res_entity.dart';
 import '../entities/category_upsert_req_entity.dart';
@@ -43,6 +46,26 @@ class CategoriesUseCases {
       );
     }
 
+    if (CloudinaryConfig.isConfigured) {
+      final fileName =
+          'category-${req.id ?? 0}-${DateTime.now().millisecondsSinceEpoch}.$extension';
+      try {
+        final uploaded = await getIt<CloudinaryImageUploader>().upload(
+          directory: 'categories',
+          fileName: fileName,
+          image: image,
+        );
+        return await categoriesRepo.upsert(
+          req: req.copyWith(
+            imageUrl: GenericFormInput.dirty(value: uploaded.filePath),
+          ),
+        );
+      } catch (e) {
+        return ApiResult.failure(
+          errorInfo: ErrorInfo(message: 'فشل رفع صورة التصنيف إلى Cloudinary: $e'),
+        );
+      }
+    }
     final link = await categoriesRepo.presignedImageUrl(
       extension: extension,
       categoryId: (req.id ?? 0).toString(),

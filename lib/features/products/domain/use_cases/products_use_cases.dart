@@ -1,6 +1,9 @@
 import 'package:form_inputs/form_inputs.dart';
 import 'package:injectable/injectable.dart';
+import '../../../../../core/config/cloudinary_config.dart';
+import '../../../../../core/di/dependency_injection.dart';
 import '../../../../../core/networking/api_result.dart';
+import '../../../../../core/services/cloudinary_image_uploader.dart';
 import '../../../../core/errors/models/error_info.dart';
 import '../../../../core/utils/image_file_extension.dart';
 import '../entities/product_entity.dart';
@@ -43,6 +46,26 @@ class ProductsUseCase {
       );
     }
 
+    if (CloudinaryConfig.isConfigured) {
+      final fileName =
+          '%s-${req.id ?? 'new'}-${DateTime.now().millisecondsSinceEpoch}.$extension';
+      try {
+        final uploaded = await getIt<CloudinaryImageUploader>().upload(
+          directory: '%s',
+          fileName: fileName,
+          image: image,
+        );
+        return await productsRepo.upsert(
+          req: req.copyWith(
+            imageUrl: GenericFormInput.dirty(value: uploaded.filePath),
+          ),
+        );
+      } catch (e) {
+        return ApiResult.failure(
+          errorInfo: ErrorInfo(message: 'فشل رفع صورة المنتج إلى Cloudinary: $e'),
+        );
+      }
+    }
     final link = await productsRepo.presignedImageUrl(
       extension: extension,
       // The backend only uses this as a hint for the generated file name.
