@@ -3,7 +3,10 @@
 /// القيم تُمرّر عبر `--dart-define` أثناء البناء، ولا تُخزّن في Git.
 /// عند غياب اسم الـ cloud يبقى المسار القديم (Laravel/Hostinger) يعمل.
 abstract final class CloudinaryConfig {
-  static const String cloudName = String.fromEnvironment('CLOUDINARY_CLOUD_NAME');
+  static const String cloudName = String.fromEnvironment(
+    'CLOUDINARY_CLOUD_NAME',
+    defaultValue: 'code16',
+  );
   static const String devPreset = String.fromEnvironment(
     'CLOUDINARY_DEV_PRESET',
     defaultValue: 'elzefir_dev_unsigned',
