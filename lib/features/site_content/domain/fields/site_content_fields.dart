@@ -14,7 +14,7 @@ class SiteContentFields {
     SiteContentField(
       key: 'hero_eyebrow_tagline',
       label: 'عبارة الواجهة العلوية',
-      fallback: 'السمك على أصوله • طازج يومياً',
+      fallback: 'جودة عالية بأسعار اقتصادية',
     ),
     SiteContentField(
       key: 'hero_headline_1',
