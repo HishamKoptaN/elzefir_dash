@@ -7,7 +7,11 @@ import 'route_guard.dart';
 class EmailVerifiedGuard implements RouteGuard {
   @override
   String? redirect(BuildContext context, GoRouterState state) {
-    if (!FirebaseAuth.instance.currentUser!.emailVerified) {
+    final user = FirebaseAuth.instance.currentUser;
+    if (user == null) {
+      return '/sign-in';
+    }
+    if (!user.emailVerified) {
       return '/verify-email';
     }
     return null;
