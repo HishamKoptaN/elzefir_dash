@@ -29,7 +29,7 @@ class AlzafrDash extends StatelessWidget {
               debugShowCheckedModeBanner: false,
               themeMode: themeMode,
               theme: AppTheme.lightTheme(context),
-              darkTheme: AppTheme.lightTheme(context),
+              darkTheme: AppTheme.darkTheme,
               locale: const Locale('ar'),
               supportedLocales: [Locale('ar', 'EG')],
               localizationsDelegates: const [

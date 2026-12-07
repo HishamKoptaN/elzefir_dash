@@ -35,11 +35,11 @@ class ProductsKpiStrip extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: .fromLTRB(16.w, 4.h, 16.w, 8.h),
+      padding: .fromLTRB(16, 4.h, 16, 8.h),
       child: LayoutBuilder(
         builder: (context, constraints) {
           final width = constraints.maxWidth;
-          final gap = 10.w;
+          const gap = 10.0;
           final columns = width < 600
               ? 1
               : width < 1024
@@ -160,7 +160,7 @@ class _KpiCard extends StatelessWidget {
                   ),
                 ),
               ),
-              SizedBox(width: 4.w),
+              const SizedBox(width: 4),
               Text(
                 unit,
                 style: context.textTheme.labelSmall?.copyWith(
