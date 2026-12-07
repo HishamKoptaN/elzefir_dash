@@ -44,7 +44,7 @@ class _HomeViewState extends State<HomeView> {
             size: 22.r,
           ),
         ),
-        SizedBox(width: 10.w),
+        const SizedBox(width: 10),
         Column(
           mainAxisAlignment: .center,
           crossAxisAlignment: .start,
@@ -122,7 +122,7 @@ class _HomeViewState extends State<HomeView> {
               },
               icon: const Icon(Icons.person_outline_rounded),
             ),
-            SizedBox(width: 4.w),
+            const SizedBox(width: 4),
           ],
         ],
       ),

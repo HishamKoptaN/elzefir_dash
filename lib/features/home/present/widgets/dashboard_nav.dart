@@ -47,16 +47,29 @@ class DashboardNav extends StatelessWidget {
     ),
   ];
 
-  int _selectedIndex(BuildContext context) {
+  int? _selectedIndex(BuildContext context) {
     final location = GoRouterState.of(context).matchedLocation;
     final index = _destinations.indexWhere(
-      (d) => location.startsWith('/${d.route}'),
+      (d) => _isDestinationSelectedForLocation(location, d.route),
     );
-    return index < 0 ? 0 : index;
+    return index < 0 ? null : index;
+  }
+
+  bool _isDestinationSelected(BuildContext context, int index) {
+    final location = GoRouterState.of(context).matchedLocation;
+    return _isDestinationSelectedForLocation(
+      location,
+      _destinations[index].route,
+    );
+  }
+
+  bool _isDestinationSelectedForLocation(String location, String route) {
+    final path = '/$route';
+    return location == path || location.startsWith('$path/');
   }
 
   void _onSelected(BuildContext context, int index) {
-    if (index == _selectedIndex(context)) {
+    if (_isDestinationSelected(context, index)) {
       return;
     }
     context.goNamed(_destinations[index].route);
@@ -86,7 +99,8 @@ class DashboardNav extends StatelessWidget {
       );
     }
     return NavigationBar(
-      selectedIndex: selected,
+      // NavigationBar requires an index; unknown routes do not suppress taps.
+      selectedIndex: selected ?? 0,
       onDestinationSelected: (index) {
         return _onSelected(context, index);
       },

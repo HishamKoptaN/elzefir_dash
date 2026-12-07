@@ -15,12 +15,13 @@ class ProductFlagsFields extends StatelessWidget {
 
   final ProductUpsertReqEntity req;
 
-  void _changed({bool? featured, bool? mostRequested}) {
+  void _changed({bool? featured, bool? mostRequested, bool? available}) {
     getIt<ProductUpsertBloc>().add(
       ProductUpsertEvent.dataChanged(
         productUpsertReq: req.copyWith(
           isFeatured: featured ?? req.isFeatured,
           isMostRequested: mostRequested ?? req.isMostRequested,
+          enabled: available ?? req.enabled,
         ),
       ),
     );
@@ -48,6 +49,13 @@ class ProductFlagsFields extends StatelessWidget {
           title: 'الأكثر طلباً',
           subtitle: 'يظهر أولاً ويحمل شارة «الأكثر طلباً» في الموقع',
           onChanged: (value) => _changed(mostRequested: value),
+        ),
+        _tile(
+          context: context,
+          value: req.enabled ?? true,
+          title: 'متوفر للطلب',
+          subtitle: 'عند إيقافه يظهر للزبون كصنف نفد ولا يمكن إضافته للسلة',
+          onChanged: (value) => _changed(available: value),
         ),
       ],
     );

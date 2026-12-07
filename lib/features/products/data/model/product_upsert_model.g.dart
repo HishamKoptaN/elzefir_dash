@@ -19,6 +19,7 @@ _ProductUpsertReqModel _$ProductUpsertReqModelFromJson(
   categoryId: json['category_id'] as String?,
   isFeatured: json['isFeatured'] as bool?,
   isMostRequested: json['isMostRequested'] as bool?,
+  available: json['available'] as bool?,
 );
 
 Map<String, dynamic> _$ProductUpsertReqModelToJson(
@@ -34,4 +35,5 @@ Map<String, dynamic> _$ProductUpsertReqModelToJson(
   'category_id': instance.categoryId,
   'isFeatured': instance.isFeatured,
   'isMostRequested': instance.isMostRequested,
+  'available': instance.available,
 };

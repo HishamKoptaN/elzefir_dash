@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import '../utils/extensions/theme_ext.dart';
 
@@ -25,7 +24,7 @@ class BgContainerWidget extends StatelessWidget {
       width: width ?? double.infinity,
       height: height,
       margin: margin,
-      padding: EdgeInsets.symmetric(vertical: 20.h, horizontal: 20.w),
+      padding: const EdgeInsets.symmetric(vertical: 20, horizontal: 20),
       decoration: BoxDecoration(
         color: context.colorScheme.surface,
         boxShadow: [

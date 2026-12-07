@@ -28,6 +28,7 @@ ProductUpsertReqEntity _initialReq(ProductEntity? product) {
     priceUnit: .dirty(value: product?.priceUnit ?? ''),
     isFeatured: product?.isFeatured ?? false,
     isMostRequested: product?.isMostRequested ?? false,
+    enabled: product?.available ?? true,
     categoryId: .dirty(value: product?.category.id.toString() ?? ''),
   );
 }

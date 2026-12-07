@@ -14,6 +14,7 @@ abstract class ProductEntity with _$ProductEntity {
     @Default('') String priceUnit,
     @Default(false) bool isFeatured,
     @Default(false) bool isMostRequested,
+    @Default(true) bool available,
     @Default('') String image,
     @Default(CategoryEntity()) CategoryEntity category,
   }) = _ProductEntity;

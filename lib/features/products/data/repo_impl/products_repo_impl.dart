@@ -4,6 +4,7 @@ import 'package:alzefr_dash/features/profile/domain/entities/presigned_url_entit
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:injectable/injectable.dart';
+
 import '../../../../core/errors/error_handler.dart';
 import '../../../../core/errors/models/error_info.dart';
 import '../../../../core/networking/api_result.dart';
@@ -31,6 +32,34 @@ class ProductsRepoImpl implements ProductsRepo {
   /// before Firebase was initialized.
   FirebaseFirestore get _firestore => FirebaseFirestore.instance;
 
+  static bool _legacyCategoryRefsCleaned = false;
+
+  Future<void> _cleanLegacyCategoryRefs(
+    QuerySnapshot<Map<String, dynamic>> snapshot,
+  ) async {
+    if (_legacyCategoryRefsCleaned) {
+      return;
+    }
+    _legacyCategoryRefsCleaned = true;
+    final batch = _firestore.batch();
+    var writes = 0;
+    for (final doc in snapshot.docs) {
+      final value = doc.data()['category_id'];
+      if (value is! DocumentReference) {
+        continue;
+      }
+      final id = int.tryParse(value.id);
+      if (id == null) {
+        continue;
+      }
+      batch.update(doc.reference, {'category_id': id});
+      writes++;
+    }
+    if (writes > 0) {
+      await batch.commit();
+    }
+  }
+
   @override
   Future<ApiResult<List<ProductEntity>>> get() async {
     try {
@@ -38,10 +67,10 @@ class ProductsRepoImpl implements ProductsRepo {
           .collection(_productsCollection)
           .get()
           .timeout(const Duration(seconds: 15));
+      await _cleanLegacyCategoryRefs(querySnapshot);
       final products = querySnapshot.docs.map((doc) {
-        return ProductModel.fromJson(
-          normalizeProductJson(doc.data()),
-        ).toEntity();
+        return ProductModel.fromJson(normalizeProductJson(doc.data()))
+            .toEntity();
       }).toList();
       return ApiResult.success(data: products);
     } catch (e, s) {
@@ -110,6 +139,7 @@ class ProductsRepoImpl implements ProductsRepo {
       final priceUnit = req.priceUnit?.value.trim() ?? '';
       final isFeatured = req.isFeatured ?? false;
       final isMostRequested = req.isMostRequested ?? false;
+      final available = req.enabled ?? true;
 
       // Only new products need an id; an existing one keeps the id it has.
       final idStart = req.id == null ? await numericIdStartAfter(products) : 1;
@@ -120,26 +150,23 @@ class ProductsRepoImpl implements ProductsRepo {
         id =
             req.id ??
             await reserveNumericId(transaction, products, startFrom: idStart);
-        transaction.set(
-          products.doc(id.toString()),
-          {
-            'id': id,
-            'name': name,
-            'title': title,
-            'description': description,
-            'price': price,
-            'priceUnit': priceUnit,
-            // These two flags are what the public site reads to decide which
-            // dishes appear in the featured strip and which one gets the
-            // "الأكثر طلباً" badge, so always write them explicitly.
-            'isFeatured': isFeatured,
-            'isMostRequested': isMostRequested,
-            if (categoryId != null) 'category_id': categoryId,
-            // Keep the previous image when the form was saved without picking one.
-            if (image.isNotEmpty) 'image': image,
-          },
-          SetOptions(merge: true),
-        );
+        transaction.set(products.doc(id.toString()), {
+          'id': id,
+          'name': name,
+          'title': title,
+          'description': description,
+          'price': price,
+          'priceUnit': priceUnit,
+          // These two flags are what the public site reads to decide which
+          // dishes appear in the featured strip and which one gets the
+          // "الأكثر طلباً" badge, so always write them explicitly.
+          'isFeatured': isFeatured,
+          'isMostRequested': isMostRequested,
+          'available': available,
+          if (categoryId != null) 'category_id': categoryId,
+          // Keep the previous image when the form was saved without picking one.
+          if (image.isNotEmpty) 'image': image,
+        }, SetOptions(merge: true));
       });
 
       return ApiResult.success(
@@ -152,6 +179,7 @@ class ProductsRepoImpl implements ProductsRepo {
           priceUnit: priceUnit,
           isFeatured: isFeatured,
           isMostRequested: isMostRequested,
+          available: available,
           image: image,
           category: CategoryEntity(id: categoryId ?? 0),
         ),
@@ -164,7 +192,10 @@ class ProductsRepoImpl implements ProductsRepo {
   @override
   Future<ApiResult<void>> delete(int id) async {
     try {
-      await _firestore.collection(_productsCollection).doc(id.toString()).delete();
+      await _firestore
+          .collection(_productsCollection)
+          .doc(id.toString())
+          .delete();
       return const ApiResult.success(data: null);
     } catch (e, s) {
       return ApiResult.failure(errorInfo: ErrorHandler.handle(e, s));

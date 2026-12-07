@@ -16,11 +16,13 @@ Map<String, dynamic> normalizeProductJson(Map<String, dynamic> json) {
   normalized['price'] = priceToText(json['price']);
   final categoryId = json['category_id'];
   if (categoryId != null) {
-    normalized['category'] = {
-      'id': categoryId is DocumentReference
-          ? int.parse(categoryId.id)
-          : categoryId,
-    };
+    final id = categoryId is DocumentReference
+        ? int.tryParse(categoryId.id)
+        : int.tryParse(categoryId.toString());
+    if (id != null) {
+      normalized['category_id'] = id;
+      normalized['category'] = {'id': id};
+    }
   }
   return normalized;
 }
@@ -36,6 +38,7 @@ extension ProductModelMapper on ProductModel {
       priceUnit: priceUnit ?? '',
       isFeatured: isFeatured ?? false,
       isMostRequested: isMostRequested ?? false,
+      available: available ?? true,
       image: image ?? '',
       category: category?.toEntity() ?? CategoryEntity(),
     );

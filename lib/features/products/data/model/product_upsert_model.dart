@@ -15,6 +15,7 @@ abstract class ProductUpsertReqModel with _$ProductUpsertReqModel {
     @JsonKey(name: 'category_id') String? categoryId,
     bool? isFeatured,
     bool? isMostRequested,
+    bool? available,
   }) = _ProductUpsertReqModel;
   factory ProductUpsertReqModel.fromJson(Map<String, dynamic> json) =>
       _$ProductUpsertReqModelFromJson(json);
