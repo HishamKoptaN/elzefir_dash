@@ -174,7 +174,7 @@ class ProductsRepoImpl implements ProductsRepo {
           'isFeatured': isFeatured,
           'isMostRequested': isMostRequested,
           'available': available,
-          if (categoryId != null) 'category_id': categoryId,
+          'category_id': ?categoryId,
           // Keep the previous image when the form was saved without picking one.
           if (image.isNotEmpty) 'image': image,
         }, SetOptions(merge: true));
