@@ -58,7 +58,7 @@ class RestaurantAppBar extends StatelessWidget implements PreferredSizeWidget {
           builder: (context, state) {
             return state.maybeMap(
               loaded: (state) {
-                final GlobalKey _iconKey = GlobalKey();
+                final GlobalKey iconKey = GlobalKey();
                 return Skeletonizer(
                   enabled: false,
                   effect: ShimmerEffect(
@@ -82,7 +82,7 @@ class RestaurantAppBar extends StatelessWidget implements PreferredSizeWidget {
                       backgroundColor: Colors.red,
                       largeSize: 2,
                       child: IconButton(
-                        key: _iconKey,
+                        key: iconKey,
                         icon: Icon(
                           (state.unreadCount ?? 0) > 0
                               ? Icons.notifications_active
@@ -92,7 +92,7 @@ class RestaurantAppBar extends StatelessWidget implements PreferredSizeWidget {
                         ),
                         onPressed: () {
                           final RenderBox renderBox =
-                              _iconKey.currentContext!.findRenderObject()
+                              iconKey.currentContext!.findRenderObject()
                                   as RenderBox;
                           final Offset position = renderBox.localToGlobal(
                             Offset.zero,
