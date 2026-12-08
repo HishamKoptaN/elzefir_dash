@@ -30,5 +30,19 @@ void main() {
 
       expect(edited.isEdited(original: original), isTrue);
     });
+
+    test('الفراغ يعني صفراً والقيم الصحيحة تُقرأ', () {
+      expect(ProductUpsertReqEntity.tryParseSettlementTime(null), 0);
+      expect(ProductUpsertReqEntity.tryParseSettlementTime(''), 0);
+      expect(ProductUpsertReqEntity.tryParseSettlementTime('  '), 0);
+      expect(ProductUpsertReqEntity.tryParseSettlementTime('0'), 0);
+      expect(ProductUpsertReqEntity.tryParseSettlementTime('25'), 25);
+    });
+
+    test('يرفض القيم غير الصحيحة والأرقام الأكبر من int', () {
+      for (final value in ['-1', '1.5', 'abc', '٢٥', '999999999999999999999999']) {
+        expect(ProductUpsertReqEntity.tryParseSettlementTime(value), isNull);
+      }
+    });
   });
 }

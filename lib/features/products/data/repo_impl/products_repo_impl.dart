@@ -137,8 +137,16 @@ class ProductsRepoImpl implements ProductsRepo {
       final title = req.title?.value ?? '';
       final description = req.description?.value ?? '';
       final priceUnit = req.priceUnit?.value.trim() ?? '';
-      final settlementTime =
-          int.tryParse(req.settlementTime?.value.trim() ?? '') ?? 0;
+      final settlementTime = ProductUpsertReqEntity.tryParseSettlementTime(
+        req.settlementTime?.value,
+      );
+      if (settlementTime == null) {
+        return ApiResult.failure(
+          errorInfo: const ErrorInfo(
+            message: 'أدخل مدة تسوية صحيحة بالدقائق؛ اتركها فارغة لـ0',
+          ),
+        );
+      }
       final isFeatured = req.isFeatured ?? false;
       final isMostRequested = req.isMostRequested ?? false;
       final available = req.enabled ?? true;
