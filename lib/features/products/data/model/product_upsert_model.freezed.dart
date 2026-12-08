@@ -16,7 +16,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$ProductUpsertReqModel {
 
- int? get id; String? get image; String? get name; String? get title; String? get description; num? get price; String? get priceUnit;@JsonKey(name: 'category_id') String? get categoryId; bool? get isFeatured; bool? get isMostRequested; bool? get available;
+ int? get id; String? get image; String? get name; String? get title; String? get description; num? get price; String? get priceUnit; int? get settlementTime;@JsonKey(name: 'category_id') String? get categoryId; bool? get isFeatured; bool? get isMostRequested; bool? get available;
 /// Create a copy of ProductUpsertReqModel
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -30,20 +30,20 @@ $ProductUpsertReqModelCopyWith<ProductUpsertReqModel> get copyWith => _$ProductU
 @override
 bool operator ==(Object other) {
   final _this = this as ProductUpsertReqModel;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is ProductUpsertReqModel&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.image, _this.image) || other.image == _this.image)&&(identical(other.name, _this.name) || other.name == _this.name)&&(identical(other.title, _this.title) || other.title == _this.title)&&(identical(other.description, _this.description) || other.description == _this.description)&&(identical(other.price, _this.price) || other.price == _this.price)&&(identical(other.priceUnit, _this.priceUnit) || other.priceUnit == _this.priceUnit)&&(identical(other.categoryId, _this.categoryId) || other.categoryId == _this.categoryId)&&(identical(other.isFeatured, _this.isFeatured) || other.isFeatured == _this.isFeatured)&&(identical(other.isMostRequested, _this.isMostRequested) || other.isMostRequested == _this.isMostRequested)&&(identical(other.available, _this.available) || other.available == _this.available));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is ProductUpsertReqModel&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.image, _this.image) || other.image == _this.image)&&(identical(other.name, _this.name) || other.name == _this.name)&&(identical(other.title, _this.title) || other.title == _this.title)&&(identical(other.description, _this.description) || other.description == _this.description)&&(identical(other.price, _this.price) || other.price == _this.price)&&(identical(other.priceUnit, _this.priceUnit) || other.priceUnit == _this.priceUnit)&&(identical(other.settlementTime, _this.settlementTime) || other.settlementTime == _this.settlementTime)&&(identical(other.categoryId, _this.categoryId) || other.categoryId == _this.categoryId)&&(identical(other.isFeatured, _this.isFeatured) || other.isFeatured == _this.isFeatured)&&(identical(other.isMostRequested, _this.isMostRequested) || other.isMostRequested == _this.isMostRequested)&&(identical(other.available, _this.available) || other.available == _this.available));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
   final _this = this as ProductUpsertReqModel;
-  return Object.hash(runtimeType,_this.id,_this.image,_this.name,_this.title,_this.description,_this.price,_this.priceUnit,_this.categoryId,_this.isFeatured,_this.isMostRequested,_this.available);
+  return Object.hash(runtimeType,_this.id,_this.image,_this.name,_this.title,_this.description,_this.price,_this.priceUnit,_this.settlementTime,_this.categoryId,_this.isFeatured,_this.isMostRequested,_this.available);
 }
 
 @override
 String toString() {
   final _this = this as ProductUpsertReqModel;
-  return 'ProductUpsertReqModel(id: ${_this.id}, image: ${_this.image}, name: ${_this.name}, title: ${_this.title}, description: ${_this.description}, price: ${_this.price}, priceUnit: ${_this.priceUnit}, categoryId: ${_this.categoryId}, isFeatured: ${_this.isFeatured}, isMostRequested: ${_this.isMostRequested}, available: ${_this.available})';
+  return 'ProductUpsertReqModel(id: ${_this.id}, image: ${_this.image}, name: ${_this.name}, title: ${_this.title}, description: ${_this.description}, price: ${_this.price}, priceUnit: ${_this.priceUnit}, settlementTime: ${_this.settlementTime}, categoryId: ${_this.categoryId}, isFeatured: ${_this.isFeatured}, isMostRequested: ${_this.isMostRequested}, available: ${_this.available})';
 }
 
 
@@ -54,7 +54,7 @@ abstract mixin class $ProductUpsertReqModelCopyWith<$Res>  {
   factory $ProductUpsertReqModelCopyWith(ProductUpsertReqModel value, $Res Function(ProductUpsertReqModel) _then) = _$ProductUpsertReqModelCopyWithImpl;
 @useResult
 $Res call({
- int? id, String? image, String? name, String? title, String? description, num? price, String? priceUnit,@JsonKey(name: 'category_id') String? categoryId, bool? isFeatured, bool? isMostRequested, bool? available
+ int? id, String? image, String? name, String? title, String? description, num? price, String? priceUnit, int? settlementTime,@JsonKey(name: 'category_id') String? categoryId, bool? isFeatured, bool? isMostRequested, bool? available
 });
 
 
@@ -71,7 +71,7 @@ class _$ProductUpsertReqModelCopyWithImpl<$Res>
 
 /// Create a copy of ProductUpsertReqModel
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? id = freezed,Object? image = freezed,Object? name = freezed,Object? title = freezed,Object? description = freezed,Object? price = freezed,Object? priceUnit = freezed,Object? categoryId = freezed,Object? isFeatured = freezed,Object? isMostRequested = freezed,Object? available = freezed,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? id = freezed,Object? image = freezed,Object? name = freezed,Object? title = freezed,Object? description = freezed,Object? price = freezed,Object? priceUnit = freezed,Object? settlementTime = freezed,Object? categoryId = freezed,Object? isFeatured = freezed,Object? isMostRequested = freezed,Object? available = freezed,}) {
   return _then(ProductUpsertReqModel(
 id: freezed == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as int?,image: freezed == image ? _self.image : image // ignore: cast_nullable_to_non_nullable
@@ -80,7 +80,8 @@ as String?,title: freezed == title ? _self.title : title // ignore: cast_nullabl
 as String?,description: freezed == description ? _self.description : description // ignore: cast_nullable_to_non_nullable
 as String?,price: freezed == price ? _self.price : price // ignore: cast_nullable_to_non_nullable
 as num?,priceUnit: freezed == priceUnit ? _self.priceUnit : priceUnit // ignore: cast_nullable_to_non_nullable
-as String?,categoryId: freezed == categoryId ? _self.categoryId : categoryId // ignore: cast_nullable_to_non_nullable
+as String?,settlementTime: freezed == settlementTime ? _self.settlementTime : settlementTime // ignore: cast_nullable_to_non_nullable
+as int?,categoryId: freezed == categoryId ? _self.categoryId : categoryId // ignore: cast_nullable_to_non_nullable
 as String?,isFeatured: freezed == isFeatured ? _self.isFeatured : isFeatured // ignore: cast_nullable_to_non_nullable
 as bool?,isMostRequested: freezed == isMostRequested ? _self.isMostRequested : isMostRequested // ignore: cast_nullable_to_non_nullable
 as bool?,available: freezed == available ? _self.available : available // ignore: cast_nullable_to_non_nullable
@@ -169,10 +170,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( int? id,  String? image,  String? name,  String? title,  String? description,  num? price,  String? priceUnit, @JsonKey(name: 'category_id')  String? categoryId,  bool? isFeatured,  bool? isMostRequested,  bool? available)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( int? id,  String? image,  String? name,  String? title,  String? description,  num? price,  String? priceUnit,  int? settlementTime, @JsonKey(name: 'category_id')  String? categoryId,  bool? isFeatured,  bool? isMostRequested,  bool? available)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _ProductUpsertReqModel() when $default != null:
-return $default(_that.id,_that.image,_that.name,_that.title,_that.description,_that.price,_that.priceUnit,_that.categoryId,_that.isFeatured,_that.isMostRequested,_that.available);case _:
+return $default(_that.id,_that.image,_that.name,_that.title,_that.description,_that.price,_that.priceUnit,_that.settlementTime,_that.categoryId,_that.isFeatured,_that.isMostRequested,_that.available);case _:
   return orElse();
 
 }
@@ -190,10 +191,10 @@ return $default(_that.id,_that.image,_that.name,_that.title,_that.description,_t
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( int? id,  String? image,  String? name,  String? title,  String? description,  num? price,  String? priceUnit, @JsonKey(name: 'category_id')  String? categoryId,  bool? isFeatured,  bool? isMostRequested,  bool? available)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( int? id,  String? image,  String? name,  String? title,  String? description,  num? price,  String? priceUnit,  int? settlementTime, @JsonKey(name: 'category_id')  String? categoryId,  bool? isFeatured,  bool? isMostRequested,  bool? available)  $default,) {final _that = this;
 switch (_that) {
 case _ProductUpsertReqModel():
-return $default(_that.id,_that.image,_that.name,_that.title,_that.description,_that.price,_that.priceUnit,_that.categoryId,_that.isFeatured,_that.isMostRequested,_that.available);case _:
+return $default(_that.id,_that.image,_that.name,_that.title,_that.description,_that.price,_that.priceUnit,_that.settlementTime,_that.categoryId,_that.isFeatured,_that.isMostRequested,_that.available);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -210,10 +211,10 @@ return $default(_that.id,_that.image,_that.name,_that.title,_that.description,_t
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( int? id,  String? image,  String? name,  String? title,  String? description,  num? price,  String? priceUnit, @JsonKey(name: 'category_id')  String? categoryId,  bool? isFeatured,  bool? isMostRequested,  bool? available)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( int? id,  String? image,  String? name,  String? title,  String? description,  num? price,  String? priceUnit,  int? settlementTime, @JsonKey(name: 'category_id')  String? categoryId,  bool? isFeatured,  bool? isMostRequested,  bool? available)?  $default,) {final _that = this;
 switch (_that) {
 case _ProductUpsertReqModel() when $default != null:
-return $default(_that.id,_that.image,_that.name,_that.title,_that.description,_that.price,_that.priceUnit,_that.categoryId,_that.isFeatured,_that.isMostRequested,_that.available);case _:
+return $default(_that.id,_that.image,_that.name,_that.title,_that.description,_that.price,_that.priceUnit,_that.settlementTime,_that.categoryId,_that.isFeatured,_that.isMostRequested,_that.available);case _:
   return null;
 
 }
@@ -225,7 +226,7 @@ return $default(_that.id,_that.image,_that.name,_that.title,_that.description,_t
 @JsonSerializable()
 
 class _ProductUpsertReqModel implements ProductUpsertReqModel {
-  const _ProductUpsertReqModel({this.id, this.image, this.name, this.title, this.description, this.price, this.priceUnit, @JsonKey(name: 'category_id') this.categoryId, this.isFeatured, this.isMostRequested, this.available});
+  const _ProductUpsertReqModel({this.id, this.image, this.name, this.title, this.description, this.price, this.priceUnit, this.settlementTime, @JsonKey(name: 'category_id') this.categoryId, this.isFeatured, this.isMostRequested, this.available});
   factory _ProductUpsertReqModel.fromJson(Map<String, dynamic> json) => _$ProductUpsertReqModelFromJson(json);
 
 @override final  int? id;
@@ -235,6 +236,7 @@ class _ProductUpsertReqModel implements ProductUpsertReqModel {
 @override final  String? description;
 @override final  num? price;
 @override final  String? priceUnit;
+@override final  int? settlementTime;
 @override@JsonKey(name: 'category_id') final  String? categoryId;
 @override final  bool? isFeatured;
 @override final  bool? isMostRequested;
@@ -253,18 +255,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _ProductUpsertReqModel&&(identical(other.id, id) || other.id == id)&&(identical(other.image, image) || other.image == image)&&(identical(other.name, name) || other.name == name)&&(identical(other.title, title) || other.title == title)&&(identical(other.description, description) || other.description == description)&&(identical(other.price, price) || other.price == price)&&(identical(other.priceUnit, priceUnit) || other.priceUnit == priceUnit)&&(identical(other.categoryId, categoryId) || other.categoryId == categoryId)&&(identical(other.isFeatured, isFeatured) || other.isFeatured == isFeatured)&&(identical(other.isMostRequested, isMostRequested) || other.isMostRequested == isMostRequested)&&(identical(other.available, available) || other.available == available));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _ProductUpsertReqModel&&(identical(other.id, id) || other.id == id)&&(identical(other.image, image) || other.image == image)&&(identical(other.name, name) || other.name == name)&&(identical(other.title, title) || other.title == title)&&(identical(other.description, description) || other.description == description)&&(identical(other.price, price) || other.price == price)&&(identical(other.priceUnit, priceUnit) || other.priceUnit == priceUnit)&&(identical(other.settlementTime, settlementTime) || other.settlementTime == settlementTime)&&(identical(other.categoryId, categoryId) || other.categoryId == categoryId)&&(identical(other.isFeatured, isFeatured) || other.isFeatured == isFeatured)&&(identical(other.isMostRequested, isMostRequested) || other.isMostRequested == isMostRequested)&&(identical(other.available, available) || other.available == available));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
-    return Object.hash(runtimeType,id,image,name,title,description,price,priceUnit,categoryId,isFeatured,isMostRequested,available);
+    return Object.hash(runtimeType,id,image,name,title,description,price,priceUnit,settlementTime,categoryId,isFeatured,isMostRequested,available);
 }
 
 @override
 String toString() {
-    return 'ProductUpsertReqModel(id: $id, image: $image, name: $name, title: $title, description: $description, price: $price, priceUnit: $priceUnit, categoryId: $categoryId, isFeatured: $isFeatured, isMostRequested: $isMostRequested, available: $available)';
+    return 'ProductUpsertReqModel(id: $id, image: $image, name: $name, title: $title, description: $description, price: $price, priceUnit: $priceUnit, settlementTime: $settlementTime, categoryId: $categoryId, isFeatured: $isFeatured, isMostRequested: $isMostRequested, available: $available)';
 }
 
 
@@ -275,7 +277,7 @@ abstract mixin class _$ProductUpsertReqModelCopyWith<$Res> implements $ProductUp
   factory _$ProductUpsertReqModelCopyWith(_ProductUpsertReqModel value, $Res Function(_ProductUpsertReqModel) _then) = __$ProductUpsertReqModelCopyWithImpl;
 @override @useResult
 $Res call({
- int? id, String? image, String? name, String? title, String? description, num? price, String? priceUnit,@JsonKey(name: 'category_id') String? categoryId, bool? isFeatured, bool? isMostRequested, bool? available
+ int? id, String? image, String? name, String? title, String? description, num? price, String? priceUnit, int? settlementTime,@JsonKey(name: 'category_id') String? categoryId, bool? isFeatured, bool? isMostRequested, bool? available
 });
 
 
@@ -292,7 +294,7 @@ class __$ProductUpsertReqModelCopyWithImpl<$Res>
 
 /// Create a copy of ProductUpsertReqModel
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? id = freezed,Object? image = freezed,Object? name = freezed,Object? title = freezed,Object? description = freezed,Object? price = freezed,Object? priceUnit = freezed,Object? categoryId = freezed,Object? isFeatured = freezed,Object? isMostRequested = freezed,Object? available = freezed,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? id = freezed,Object? image = freezed,Object? name = freezed,Object? title = freezed,Object? description = freezed,Object? price = freezed,Object? priceUnit = freezed,Object? settlementTime = freezed,Object? categoryId = freezed,Object? isFeatured = freezed,Object? isMostRequested = freezed,Object? available = freezed,}) {
   return _then(_ProductUpsertReqModel(
 id: freezed == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as int?,image: freezed == image ? _self.image : image // ignore: cast_nullable_to_non_nullable
@@ -301,7 +303,8 @@ as String?,title: freezed == title ? _self.title : title // ignore: cast_nullabl
 as String?,description: freezed == description ? _self.description : description // ignore: cast_nullable_to_non_nullable
 as String?,price: freezed == price ? _self.price : price // ignore: cast_nullable_to_non_nullable
 as num?,priceUnit: freezed == priceUnit ? _self.priceUnit : priceUnit // ignore: cast_nullable_to_non_nullable
-as String?,categoryId: freezed == categoryId ? _self.categoryId : categoryId // ignore: cast_nullable_to_non_nullable
+as String?,settlementTime: freezed == settlementTime ? _self.settlementTime : settlementTime // ignore: cast_nullable_to_non_nullable
+as int?,categoryId: freezed == categoryId ? _self.categoryId : categoryId // ignore: cast_nullable_to_non_nullable
 as String?,isFeatured: freezed == isFeatured ? _self.isFeatured : isFeatured // ignore: cast_nullable_to_non_nullable
 as bool?,isMostRequested: freezed == isMostRequested ? _self.isMostRequested : isMostRequested // ignore: cast_nullable_to_non_nullable
 as bool?,available: freezed == available ? _self.available : available // ignore: cast_nullable_to_non_nullable
