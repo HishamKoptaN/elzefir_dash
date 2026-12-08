@@ -7,6 +7,15 @@ part 'product_upsert_req_entity.freezed.dart';
 @freezed
 abstract class ProductUpsertReqEntity with _$ProductUpsertReqEntity {
   const ProductUpsertReqEntity._();
+
+  /// `null` يعني قيمة غير صحيحة؛ الفراغ يُقبل كصفر دقيقة.
+  static int? tryParseSettlementTime(String? value) {
+    final trimmed = value?.trim() ?? '';
+    if (trimmed.isEmpty) return 0;
+    final minutes = int.tryParse(trimmed);
+    if (minutes == null || minutes < 0) return null;
+    return minutes;
+  }
   const factory ProductUpsertReqEntity({
     int? id,
     GenericFormInput? imageUrl,
@@ -48,6 +57,7 @@ abstract class ProductUpsertReqEntity with _$ProductUpsertReqEntity {
           description ?? const GenericFormInput.pure(),
           price ?? const GenericFormInput.pure(),
         ]) &&
-        isValidPrice(price?.value ?? '');
+        isValidPrice(price?.value ?? '') &&
+        tryParseSettlementTime(settlementTime?.value) != null;
   }
 }
