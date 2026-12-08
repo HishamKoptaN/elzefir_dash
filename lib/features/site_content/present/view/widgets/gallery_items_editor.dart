@@ -7,7 +7,7 @@ import '../../../../../core/widgets/forms/custom_text_form_field.dart';
 import '../../../../../core/widgets/forms/form_section_card.dart';
 import '../../controller/site_content_controller.dart';
 
-/// شرائح المعرض. كل سطر: `رابط الصورة | العنوان | الوصف`.
+/// شرائح المعرض. كل سطر: `رابط الصورة | العنوان`.
 class GalleryItemsEditor extends StatelessWidget {
   const GalleryItemsEditor({super.key, required this.controller});
 
@@ -27,7 +27,6 @@ class GalleryItemsEditor extends StatelessWidget {
             {
               'image': item['image']?.toString() ?? '',
               'title': item['title']?.toString() ?? '',
-              'caption': item['caption']?.toString() ?? '',
             },
       ];
     } catch (_) {
@@ -39,7 +38,7 @@ class GalleryItemsEditor extends StatelessWidget {
     controller.setValue(settingKey, jsonEncode(slides));
   }
 
-  static const _keys = ['image', 'title', 'caption'];
+  static const _keys = ['image', 'title'];
 
   static String _toText(List<Map<String, String>> slides) {
     return slides
@@ -76,7 +75,7 @@ class GalleryItemsEditor extends StatelessWidget {
           onChanged: (value) => _write(_parse(value)),
         ),
         Text(
-          'صيغة كل سطر: رابط الصورة | العنوان | الوصف',
+          'صيغة كل سطر: رابط الصورة | العنوان',
           style: context.textTheme.bodySmall?.copyWith(
             color: context.colorScheme.onSurface.withValues(alpha: 0.6),
           ),
