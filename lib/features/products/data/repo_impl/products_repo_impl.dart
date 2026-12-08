@@ -137,6 +137,8 @@ class ProductsRepoImpl implements ProductsRepo {
       final title = req.title?.value ?? '';
       final description = req.description?.value ?? '';
       final priceUnit = req.priceUnit?.value.trim() ?? '';
+      final settlementTime =
+          int.tryParse(req.settlementTime?.value.trim() ?? '') ?? 0;
       final isFeatured = req.isFeatured ?? false;
       final isMostRequested = req.isMostRequested ?? false;
       final available = req.enabled ?? true;
@@ -157,6 +159,7 @@ class ProductsRepoImpl implements ProductsRepo {
           'description': description,
           'price': price,
           'priceUnit': priceUnit,
+          'settlementTime': settlementTime,
           // These two flags are what the public site reads to decide which
           // dishes appear in the featured strip and which one gets the
           // "الأكثر طلباً" badge, so always write them explicitly.
@@ -177,6 +180,7 @@ class ProductsRepoImpl implements ProductsRepo {
           description: description,
           price: priceToText(price),
           priceUnit: priceUnit,
+          settlementTime: settlementTime,
           isFeatured: isFeatured,
           isMostRequested: isMostRequested,
           available: available,

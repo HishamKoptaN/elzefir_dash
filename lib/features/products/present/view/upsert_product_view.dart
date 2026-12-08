@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
+import 'package:form_inputs/form_inputs.dart';
 import 'package:alzefr_dash/core/di/dependency_injection.dart';
 import 'package:alzefr_dash/core/errors/models/error_info.dart';
 import 'package:alzefr_dash/core/widgets/feedback/app_snackbar.dart';
@@ -26,6 +27,9 @@ ProductUpsertReqEntity _initialReq(ProductEntity? product) {
     description: .dirty(value: product?.description ?? ''),
     price: .dirty(value: product?.price ?? ''),
     priceUnit: .dirty(value: product?.priceUnit ?? ''),
+    settlementTime: (product?.settlementTime ?? 0) > 0
+        ? .dirty(value: '${product!.settlementTime}')
+        : const GenericFormInput.pure(),
     isFeatured: product?.isFeatured ?? false,
     isMostRequested: product?.isMostRequested ?? false,
     enabled: product?.available ?? true,

@@ -16,6 +16,7 @@ abstract class ProductUpsertReqEntity with _$ProductUpsertReqEntity {
     GenericFormInput? description,
     GenericFormInput? price,
     GenericFormInput? priceUnit,
+    GenericFormInput? settlementTime,
     GenericFormInput? categoryId,
     bool? isFeatured,
     bool? isMostRequested,
@@ -30,6 +31,7 @@ abstract class ProductUpsertReqEntity with _$ProductUpsertReqEntity {
         description?.value.trim() != original.description?.value.trim() ||
         price?.value.trim() != original.price?.value.trim() ||
         priceUnit?.value.trim() != original.priceUnit?.value.trim() ||
+        settlementTime?.value.trim() != original.settlementTime?.value.trim() ||
         categoryId?.value.trim() != original.categoryId?.value.trim() ||
         isFeatured != original.isFeatured ||
         isMostRequested != original.isMostRequested ||

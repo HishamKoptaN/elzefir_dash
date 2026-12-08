@@ -12,6 +12,7 @@ abstract class ProductUpsertReqModel with _$ProductUpsertReqModel {
     String? description,
     num? price,
     String? priceUnit,
+    int? settlementTime,
     @JsonKey(name: 'category_id') String? categoryId,
     bool? isFeatured,
     bool? isMostRequested,

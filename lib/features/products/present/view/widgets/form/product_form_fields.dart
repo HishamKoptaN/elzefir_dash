@@ -179,6 +179,28 @@ class ProductFormFields extends StatelessWidget {
               ),
             ),
             ProductPriceUnitField(req: req),
+            LabeledField(
+              label: 'مدة التسوية (دقائق)',
+              child: CustomTextFormField(
+                width: .infinity,
+                initialValue: req.settlementTime?.value,
+                keyboardType: const TextInputType.numberWithOptions(
+                  decimal: false,
+                ),
+                inputFormatters: [FilteringTextInputFormatter.digitsOnly],
+                decoration: const InputDecoration(
+                  hintText: 'مثال: 25',
+                  suffixText: 'دقيقة',
+                ),
+                onChanged: (value) {
+                  return _changed(
+                    req.copyWith(
+                      settlementTime: GenericFormInput.dirty(value: value),
+                    ),
+                  );
+                },
+              ),
+            ),
             CategoryDropdown(
               value: req.categoryId?.value,
               onChanged: (value) {
