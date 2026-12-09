@@ -14,7 +14,7 @@ case "$source_path" in
 esac
 
 if ! diff -u "$tmp" "$here/firestore.rules"; then
-  echo "خطأ: firestore.rules غير متطابقة بين elzefir و elzefir_dash" >&2
+  echo "خطأ: firestore.rules غير متطابقة ($source_path مقابل $here/firestore.rules)" >&2
   exit 1
 fi
 

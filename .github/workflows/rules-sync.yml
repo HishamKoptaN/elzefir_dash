@@ -14,5 +14,12 @@ jobs:
           repository: HishamKoptaN/elzefir
           ref: dev
           path: elzefir
+      - uses: actions/checkout@v7.0.1
+        with:
+          repository: HishamKoptaN/elzefir_api
+          ref: dev
+          path: elzefir_api
       - name: Compare firestore rules
-        run: scripts/check_firestore_rules.sh elzefir/firestore.rules
+        run: |
+          scripts/check_firestore_rules.sh elzefir/firestore.rules
+          scripts/check_firestore_rules.sh elzefir_api/firestore.rules
