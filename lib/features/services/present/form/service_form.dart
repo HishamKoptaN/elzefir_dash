@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
+import 'package:image_picker/image_picker.dart';
 
 import '../../domain/service_entity.dart';
 import 'service_form_controllers.dart';
-import 'service_text_field.dart';
+import 'service_form_entity.dart';
+import 'service_form_fields.dart';
 
 class ServiceForm extends StatefulWidget {
   const ServiceForm({super.key, this.service, required this.nextOrder});
@@ -15,13 +17,9 @@ class ServiceForm extends StatefulWidget {
 class _ServiceFormState extends State<ServiceForm> {
   final _formKey = GlobalKey<FormState>();
   late final _c = ServiceFormControllers(widget.service, widget.nextOrder);
-  bool _available = true;
-
-  @override
-  void initState() {
-    super.initState();
-    _available = widget.service?.available ?? true;
-  }
+  late bool _available = widget.service?.available ?? true;
+  bool _saving = false;
+  XFile? _pickedImage;
 
   @override
   void dispose() {
@@ -29,26 +27,24 @@ class _ServiceFormState extends State<ServiceForm> {
     super.dispose();
   }
 
-  void _submit() {
-    if (!_formKey.currentState!.validate()) return;
-    final price = num.tryParse(_c.price.text.trim());
-    final order = int.tryParse(_c.order.text.trim());
-    if (price == null || !price.isFinite || price < 0 || order == null) return;
-    Navigator.pop(
-      context,
-      ServiceEntity(
-        id: widget.service?.id ?? '',
-        name: _c.name.text.trim(),
-        title: _c.title.text.trim(),
-        description: _c.description.text.trim(),
-        price: price,
-        priceUnit: _c.priceUnit.text.trim(),
-        image: _c.image.text.trim(),
-        available: _available,
-        order: order,
-        type: _c.type.text.trim(),
-      ),
+  Future<void> _submit() async {
+    if (_saving || !_formKey.currentState!.validate()) return;
+    setState(() => _saving = true);
+    final entity = await buildServiceEntity(
+      controllers: _c,
+      original: widget.service,
+      available: _available,
+      pickedImage: _pickedImage,
+      onImageError: (message) {
+        if (mounted) {
+          ScaffoldMessenger.of(context)
+              .showSnackBar(SnackBar(content: Text(message)));
+        }
+      },
     );
+    if (!mounted) return;
+    setState(() => _saving = false);
+    if (entity != null) Navigator.pop(context, entity);
   }
 
   @override
@@ -60,37 +56,32 @@ class _ServiceFormState extends State<ServiceForm> {
         child: SingleChildScrollView(
           child: Form(
             key: _formKey,
-            child: Column(
-              children: [
-                ServiceTextField(_c.name, 'name', required: true),
-                ServiceTextField(_c.title, 'title'),
-                ServiceTextField(_c.description, 'description', maxLines: 3),
-                ServiceTextField(_c.price, 'price', numeric: true),
-                ServiceTextField(_c.priceUnit, 'priceUnit'),
-                ServiceTextField(_c.type, 'type'),
-                ServiceTextField(_c.image, 'image'),
-                ServiceTextField(
-                  _c.order,
-                  'order',
-                  numeric: true,
-                  integer: true,
-                ),
-                SwitchListTile(
-                  value: _available,
-                  title: const Text('available'),
-                  onChanged: (value) => setState(() => _available = value),
-                ),
-              ],
+            child: ServiceFormFields(
+              controllers: _c,
+              pickedImage: _pickedImage,
+              onImagePicked: (file) => setState(() => _pickedImage = file),
+              available: _available,
+              onAvailableChanged: (value) {
+                setState(() => _available = value);
+              },
             ),
           ),
         ),
       ),
       actions: [
         TextButton(
-          onPressed: () => Navigator.pop(context),
+          onPressed: _saving ? null : () => Navigator.pop(context),
           child: const Text('إلغاء'),
         ),
-        FilledButton(onPressed: _submit, child: const Text('حفظ')),
+        FilledButton(
+          onPressed: _saving ? null : _submit,
+          child: _saving
+              ? const SizedBox.square(
+                  dimension: 18,
+                  child: CircularProgressIndicator(strokeWidth: 2),
+                )
+              : const Text('حفظ'),
+        ),
       ],
     );
   }
