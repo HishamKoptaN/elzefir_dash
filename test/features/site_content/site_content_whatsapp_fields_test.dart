@@ -57,6 +57,25 @@ void main() {
     expect(dataSrc.saved, contains('settlement_whatsapp_message'));
     expect(dataSrc.saved, contains('cart_whatsapp_price_note'));
   });
+
+  test(
+    'controller refuses to save a template with unknown placeholders',
+    () async {
+      final dataSrc = _FakeSiteContentDataSrc();
+      final controller = SiteContentController(dataSrc: dataSrc);
+      await controller.load();
+
+      controller.setValue('cart_whatsapp_totals', 'الإجمالي: {foo}');
+      expect(controller.hasTemplateErrors, isTrue);
+      expect(controller.canSave, isFalse);
+      expect(await controller.save(), isFalse);
+      expect(dataSrc.saved, isEmpty);
+
+      controller.setValue('cart_whatsapp_totals', 'الإجمالي: {grandTotal}');
+      expect(controller.hasTemplateErrors, isFalse);
+      expect(controller.canSave, isTrue);
+    },
+  );
 }
 
 class _FakeSiteContentDataSrc implements SiteContentDataSrc {
