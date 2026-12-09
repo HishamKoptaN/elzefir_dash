@@ -218,16 +218,18 @@ class ValidationErrorWidget extends StatelessWidget {
                         ? Colors.red
                         : Colors.green,
                   ),
-                  Text(
-                    message ?? '',
-                    style: TextStyle(
-                      fontWeight: FontWeight.w400,
-                      fontSize: 16.sp,
-                      color: type == AuthMessageType.error
-                          ? Colors.red
-                          : Colors.green,
+                  Expanded(
+                    child: Text(
+                      message ?? '',
+                      style: TextStyle(
+                        fontWeight: FontWeight.w400,
+                        fontSize: 16.sp,
+                        color: type == AuthMessageType.error
+                            ? Colors.red
+                            : Colors.green,
+                      ),
+                      textAlign: TextAlign.center,
                     ),
-                    textAlign: TextAlign.center,
                   ),
                 ],
               )
