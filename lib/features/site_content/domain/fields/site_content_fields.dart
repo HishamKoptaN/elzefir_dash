@@ -32,6 +32,12 @@ class SiteContentFields {
       fallback: 'اطلب الآن',
     ),
     SiteContentField(
+      key: 'hero_order_whatsapp_message',
+      label: 'نص واتساب من زر الطلب',
+      fallback: 'مرحباً، أريد طلب من مطعم أسماك الزفر',
+      multiline: true,
+    ),
+    SiteContentField(
       key: 'hero_cta_explore',
       label: 'نص زر استكشاف القائمة',
       fallback: 'استكشف القائمة',
@@ -68,6 +74,17 @@ class SiteContentFields {
       key: 'settlement_price_note',
       label: 'توضيح سعر قسم التسوية',
       fallback: 'السعر للكيلو',
+    ),
+    SiteContentField(
+      key: 'settlement_whatsapp_message',
+      label: 'نص واتساب لخدمات التسوية',
+      fallback:
+          'طلب خدمة تسوية السمك الخارجي من مطعم أسماك الزفر\n'
+          'الخدمة: {name}\n'
+          'الوصف: {description}\n'
+          'السعر: {price} ج.م {priceUnit}\n'
+          'النوع: {type}',
+      multiline: true,
     ),
   ];
 
