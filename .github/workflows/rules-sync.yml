@@ -7,6 +7,9 @@ on:
 jobs:
   rules-sync:
     runs-on: ubuntu-latest
+    env:
+      # مستودع الـ API خاص؛ فحصه يحتاج PAT يملك صلاحية قراءته.
+      AUTO_PR_TOKEN: ${{ secrets.AUTO_PR_TOKEN }}
     steps:
       - uses: actions/checkout@v7.0.1
       - uses: actions/checkout@v7.0.1
@@ -15,13 +18,17 @@ jobs:
           ref: dev
           path: elzefir
       - uses: actions/checkout@v7.0.1
+        if: env.AUTO_PR_TOKEN != ''
         with:
           repository: HishamKoptaN/elzefir_api
           ref: dev
           path: elzefir_api
-          # مستودع الـ API خاص، فيحتاج توكن PAT يملك صلاحية قراءته.
-          token: ${{ secrets.AUTO_PR_TOKEN || github.token }}
+          token: ${{ secrets.AUTO_PR_TOKEN }}
       - name: Compare firestore rules
         run: |
           scripts/check_firestore_rules.sh elzefir/firestore.rules
-          scripts/check_firestore_rules.sh elzefir_api/firestore.rules
+          if [ -f elzefir_api/firestore.rules ]; then
+            scripts/check_firestore_rules.sh elzefir_api/firestore.rules
+          else
+            echo "::notice title=Skipped api rules::AUTO_PR_TOKEN is missing; api rules check skipped"
+          fi
