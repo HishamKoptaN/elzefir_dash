@@ -19,6 +19,8 @@ jobs:
           repository: HishamKoptaN/elzefir_api
           ref: dev
           path: elzefir_api
+          # مستودع الـ API خاص، فيحتاج توكن PAT يملك صلاحية قراءته.
+          token: ${{ secrets.AUTO_PR_TOKEN || github.token }}
       - name: Compare firestore rules
         run: |
           scripts/check_firestore_rules.sh elzefir/firestore.rules
