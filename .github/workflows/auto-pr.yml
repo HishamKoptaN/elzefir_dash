@@ -21,4 +21,6 @@ jobs:
           pr_body: |
             :crown: *An automated PR created by AI Agent / GitHub Actions*
             This pull request was automatically generated for branch `${{ github.ref }}`.
-          github_token: ${{ secrets.GITHUB_TOKEN }}         
+          # توكن PAT (اختياري) حتى تُشغَّل فحوص الـ PR تلقائياً؛ الـ PR المنشأ
+          # بـ GITHUB_TOKEN تبقى تشغيلاته بانتظار موافقة يدوية.
+          github_token: ${{ secrets.AUTO_PR_TOKEN || secrets.GITHUB_TOKEN }}         
