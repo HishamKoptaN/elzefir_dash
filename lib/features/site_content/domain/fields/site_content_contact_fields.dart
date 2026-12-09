@@ -54,5 +54,42 @@ class SiteContactFields {
       label: 'رابط إنستغرام',
       fallback: 'https://www.instagram.com/elzefir_fish',
     ),
+    SiteContentField(
+      key: 'offer_whatsapp_message',
+      label: 'نص واتساب لعرض اليوم',
+      fallback: 'مرحباً، أريد طلب {offer_title}',
+      multiline: true,
+    ),
+    SiteContentField(
+      key: 'cart_whatsapp_header',
+      label: 'نص واتساب - عنوان الطلب',
+      fallback: 'طلب من مطعم أسماك الزفر:',
+    ),
+    SiteContentField(
+      key: 'cart_whatsapp_item_count',
+      label: 'نص واتساب - عدد الأصناف',
+      fallback: 'عدد الأصناف: {count}',
+    ),
+    SiteContentField(
+      key: 'cart_whatsapp_item',
+      label: 'نص واتساب - سطر الصنف',
+      fallback: '{quantity}× {name}{price_suffix}',
+    ),
+    SiteContentField(
+      key: 'cart_whatsapp_item_price',
+      label: 'نص واتساب - السعر مع الصنف',
+      fallback: ' — {price}',
+    ),
+    SiteContentField(
+      key: 'cart_whatsapp_requested_pickup',
+      label: 'نص واتساب - موعد الاستلام',
+      fallback: 'الموعد المطلوب للاستلام: {datetime}',
+    ),
+    SiteContentField(
+      key: 'cart_whatsapp_price_note',
+      label: 'نص واتساب - تنبيه السعر',
+      fallback: 'السعر تقديري، يرجى تأكيد السعر وساعات العمل قبل التجهيز.',
+      multiline: true,
+    ),
   ];
 }
