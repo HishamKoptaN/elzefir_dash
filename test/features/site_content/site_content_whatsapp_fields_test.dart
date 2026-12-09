@@ -18,6 +18,8 @@ void main() {
       'cart_whatsapp_item_count',
       'cart_whatsapp_item',
       'cart_whatsapp_item_price',
+      'cart_whatsapp_item_total',
+      'cart_whatsapp_totals',
       'cart_whatsapp_requested_pickup',
       'cart_whatsapp_price_note',
     ];

@@ -1,6 +1,7 @@
 import 'package:alzefr_dash/features/products/present/view/products_view.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+
 import '../../../features/auth/auth/present/views/auth_view.dart';
 import '../../../features/auth/forgot_password/present/views/forgot_pass_view.dart';
 import '../../../features/auth/sign_in/otp_view.dart';
@@ -20,6 +21,7 @@ import '../../../features/profile/present/views/profile_view.dart';
 import '../../../features/site_content/present/view/site_content_view.dart';
 import '../../../features/products/domain/entities/product_entity.dart';
 import '../../../features/products/present/view/upsert_product_view.dart';
+import '../../../features/services/present/view/services_view.dart';
 import '../../../features/working_hours/present/view/working_hours_view.dart';
 import '../../utils/extensions/theme_ext.dart';
 import '../app_route.dart';
@@ -158,6 +160,13 @@ class RouteConfig {
             ],
           ),
           appRoute(
+            name: ServicesView.routeName,
+            path: '/${ServicesView.routeName}',
+            builder: (context, state) {
+              return const ServicesView();
+            },
+          ),
+          appRoute(
             name: SiteContentView.routeName,
             path: '/${SiteContentView.routeName}',
             builder: (context, state) {
@@ -200,6 +209,8 @@ class RouteConfig {
         return 'التصنيفات';
       case '/categories/upsert':
         return state.extra == null ? 'إضافة تصنيف جديد' : 'تعديل تصنيف';
+      case '/services':
+        return 'الخدمات';
       case '/working-hours':
         return 'ساعات العمل';
       case '/site-content':

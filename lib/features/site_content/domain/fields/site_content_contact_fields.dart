@@ -76,6 +76,16 @@ class SiteContactFields {
       fallback: '{quantity}× {name}{price_suffix}',
     ),
     SiteContentField(
+      key: 'cart_whatsapp_item_total',
+      label: 'نص واتساب - إجمالي الصنف',
+      fallback: 'إجمالي الصنف: {unitTotal} ج.م',
+    ),
+    SiteContentField(
+      key: 'cart_whatsapp_totals',
+      label: 'نص واتساب - إجمالي الطلب',
+      fallback: 'الإجمالي: {orderTotal} ج.م',
+    ),
+    SiteContentField(
       key: 'cart_whatsapp_item_price',
       label: 'نص واتساب - السعر مع الصنف',
       fallback: ' — {price}',

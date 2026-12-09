@@ -6,6 +6,7 @@ import '../../../../core/utils/extensions/theme_ext.dart';
 import '../../../analytics/present/view/analytics_view.dart';
 import '../../../categories/present/view/widgets/categories_view.dart';
 import '../../../products/present/view/products_view.dart';
+import '../../../services/present/view/services_view.dart';
 import '../../../site_content/present/view/site_content_view.dart';
 import '../../../working_hours/present/view/working_hours_view.dart';
 
@@ -26,6 +27,12 @@ class DashboardNav extends StatelessWidget {
       label: 'التصنيفات',
       icon: Icons.category_outlined,
       selectedIcon: Icons.category,
+    ),
+    (
+      route: ServicesView.routeName,
+      label: 'الخدمات',
+      icon: Icons.home_repair_service_outlined,
+      selectedIcon: Icons.home_repair_service,
     ),
     (
       route: WorkingHoursView.routeName,
