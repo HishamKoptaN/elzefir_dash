@@ -18,6 +18,7 @@ abstract class ProductEntity with _$ProductEntity {
     @Default(true) bool available,
     @Default('') String image,
     @Default(CategoryEntity()) CategoryEntity category,
+    @Default(<double>[]) List<double> availableWeights,
   }) = _ProductEntity;
 }
 

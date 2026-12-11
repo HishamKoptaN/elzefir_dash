@@ -42,6 +42,7 @@ extension ProductModelMapper on ProductModel {
       available: available ?? true,
       image: image ?? '',
       category: category?.toEntity() ?? CategoryEntity(),
+      availableWeights: availableWeights ?? const [],
     );
   }
 }
