@@ -3,15 +3,21 @@ on:
   push:
     branches:
       - dev
-  pull_request:
+  # pull_request_target لا ينتظر موافقة، والحارس أدناه يمنع فروع الغرباء.
+  pull_request_target:
 jobs:
   rules-sync:
+    if: github.event_name == 'push' || github.event.pull_request.head.repo.full_name == github.repository
     runs-on: ubuntu-latest
     env:
       # مستودع الـ API خاص؛ فحصه يحتاج PAT يملك صلاحية قراءته.
       AUTO_PR_TOKEN: ${{ secrets.AUTO_PR_TOKEN }}
     steps:
       - uses: actions/checkout@v7.0.1
+      - uses: actions/checkout@v7.0.1
+        with:
+          ref: ${{ github.event_name == 'push' && github.sha || github.event.pull_request.head.sha }}
+          path: head
       - uses: actions/checkout@v7.0.1
         with:
           repository: HishamKoptaN/elzefir
@@ -26,9 +32,9 @@ jobs:
           token: ${{ secrets.AUTO_PR_TOKEN }}
       - name: Compare firestore rules
         run: |
-          scripts/check_firestore_rules.sh elzefir/firestore.rules
+          scripts/check_firestore_rules.sh elzefir/firestore.rules head/firestore.rules
           if [ -f elzefir_api/firestore.rules ]; then
-            scripts/check_firestore_rules.sh elzefir_api/firestore.rules
+            scripts/check_firestore_rules.sh elzefir_api/firestore.rules head/firestore.rules
           else
             echo "::notice title=Skipped api rules::AUTO_PR_TOKEN is missing; api rules check skipped"
           fi

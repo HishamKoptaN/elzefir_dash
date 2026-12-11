@@ -1,14 +1,19 @@
 name: CI on PR
-on: pull_request
+# pull_request_target يعمل بسياق المستودع الأساسي فلا ينتظر موافقة يدوية،
+# والحارس أدناه يمنع تشغيل كود فروع خارجية بصلاحيات المستودع.
+on: pull_request_target
 permissions:
   checks: write
   contents: read
   pull-requests: write
 jobs:
   validate:
+    if: github.event.pull_request.head.repo.full_name == github.repository
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7.0.1
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
       - uses: subosito/flutter-action@v2
         with:
           flutter-version-file: pubspec.yaml
