@@ -1,5 +1,5 @@
-import 'dart:async';
 import 'package:injectable/injectable.dart';
+
 import '../../../../../../core/networking/api_result.dart';
 import '../../../../../core/di/dependency_injection.dart';
 import '../../../auth/present/blocs/auth_bloc/auth_bloc.dart';
@@ -33,9 +33,9 @@ class SignInUseCases {
     );
     return res.when(
       success: (_) async {
-        final completer = Completer<void>();
-        getIt<AuthBloc>().add(AuthEvent.authToken(onComplete: completer));
-        await completer.future;
+        // نجاح Firebase Auth وحده يكفي لفتح الداشبورد؛ لا ننتظر تبادل توكن
+        // مع خادم خارجي.
+        getIt<AuthBloc>().add(const AuthEvent.emitAuthenticated());
         return ApiResult.success(data: null);
       },
       failure: (errorInfo) async {
