@@ -35,6 +35,7 @@ class _ProfileViewState extends State<ProfileView> {
   @override
   void initState() {
     super.initState();
+    getIt<ProfileBloc>().add(const ProfileEvent.getProfile());
   }
 
   Future<File?> _selectImage() async {
@@ -271,7 +272,6 @@ class _ProfileViewState extends State<ProfileView> {
             );
           },
           loading: (s) {
-            getIt<ProfileBloc>().add(const ProfileEvent.getProfile());
             return const Center(child: CircularProgressIndicator());
           },
           failure: (state) {
