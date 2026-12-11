@@ -86,6 +86,33 @@ class SiteContentFields {
           'النوع: {type}',
       multiline: true,
     ),
+    SiteContentField(
+      key: 'predict_and_win_enabled',
+      label: 'إظهار مسابقة توقع واكسب',
+      fallback: 'false',
+    ),
+    SiteContentField(
+      key: 'predict_and_win_title',
+      label: 'عنوان مسابقة توقع واكسب',
+      fallback: 'توقع واكسب',
+    ),
+    SiteContentField(
+      key: 'predict_and_win_description',
+      label: 'وصف المسابقة',
+      fallback: 'توقع نتائج المباريات وادخل السحب على الجائزة.',
+      multiline: true,
+    ),
+    SiteContentField(
+      key: 'predict_and_win_prize',
+      label: 'الجائزة',
+      fallback: 'وجبة سمك مشوي لشخصين',
+    ),
+    SiteContentField(
+      key: 'predict_and_win_matches_json',
+      label: 'المباريات (JSON)',
+      fallback: '[]',
+      multiline: true,
+    ),
   ];
 
   static const all = [
