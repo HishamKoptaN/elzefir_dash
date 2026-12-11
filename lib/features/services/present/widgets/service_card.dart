@@ -24,14 +24,27 @@ class ServiceCard extends StatelessWidget {
   final VoidCallback onDelete;
   final ValueChanged<bool> onAvailableChanged;
 
+  /// سطر وصفي نصي: العنوان والسعر والنوع والترتيب والحالة دون أي صورة.
+  String get _subtitle {
+    final price = [
+      service.price,
+      service.priceUnit,
+    ].where((part) => part.toString().trim().isNotEmpty).join(' ');
+    return [
+      if (service.title.trim().isNotEmpty) service.title,
+      if (price.isNotEmpty) price,
+      if (service.type.trim().isNotEmpty) service.type,
+      'ترتيب ${service.order}',
+      service.available ? 'متاحة' : 'موقوفة',
+    ].join(' • ');
+  }
+
   @override
   Widget build(BuildContext context) {
     return Card(
       child: ListTile(
-        title: Text(service.name),
-        subtitle: Text(
-          '${service.price} ${service.priceUnit} • ${service.type} • order ${service.order}',
-        ),
+        title: Text(service.name.trim().isEmpty ? service.title : service.name),
+        subtitle: Text(_subtitle),
         leading: Switch(
           value: service.available,
           onChanged: onAvailableChanged,
