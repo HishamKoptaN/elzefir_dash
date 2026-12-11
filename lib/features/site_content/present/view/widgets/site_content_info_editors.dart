@@ -7,6 +7,7 @@ import 'addons_editor.dart';
 import 'cooking_methods_editor.dart';
 import 'gallery_items_editor.dart';
 import 'info_sections_editor.dart';
+import 'predict_and_win_editor.dart';
 import 'whatsapp_order_quantities_editor.dart';
 
 /// محررا أقسام صفحتي الخصوصية والشروط.
@@ -40,6 +41,7 @@ class SiteContentInfoEditors extends StatelessWidget {
         CookingMethodsEditor(controller: controller),
         AddonsEditor(controller: controller),
         WhatsAppOrderQuantitiesEditor(controller: controller),
+        PredictAndWinEditor(controller: controller),
       ],
     );
   }
