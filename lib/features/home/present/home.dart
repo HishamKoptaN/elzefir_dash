@@ -69,7 +69,9 @@ class _HomeViewState extends State<HomeView> {
 
   @override
   Widget build(BuildContext context) {
-    final canGoBack = context.canPop();
+    final location = GoRouterState.of(context).matchedLocation;
+    // التنقل بين الأقسام تبديل وليس دفعاً، فلا يظهر زر رجوع فوقها.
+    final canGoBack = context.canPop() && !DashboardNav.isSectionLocation(location);
     final isWide = MediaQuery.sizeOf(context).width >= 1024;
     return Scaffold(
       appBar: AppBar(

@@ -70,9 +70,20 @@ class DashboardNav extends StatelessWidget {
     );
   }
 
-  bool _isDestinationSelectedForLocation(String location, String route) {
+  static bool _isDestinationSelectedForLocation(
+    String location,
+    String route,
+  ) {
     final path = '/$route';
     return location == path || location.startsWith('$path/');
+  }
+
+  /// هل الموقع الحالي أحد أقسام الشريط؟ عندها لا نعرض زر رجوع.
+  static bool isSectionLocation(String location) {
+    return _destinations.any(
+      (destination) =>
+          _isDestinationSelectedForLocation(location, destination.route),
+    );
   }
 
   void _onSelected(BuildContext context, int index) {
