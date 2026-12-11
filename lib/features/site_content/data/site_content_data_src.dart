@@ -22,4 +22,13 @@ class SiteContentDataSrc {
         .doc(_doc)
         .set(values, SetOptions(merge: true));
   }
+
+  /// حذف توقعات المسابقة بعد انتهائها وتسليم الجائزة.
+  Future<int> deletePredictions() async {
+    final snapshot = await _firestore.collection('predictions').get();
+    for (final doc in snapshot.docs) {
+      await doc.reference.delete();
+    }
+    return snapshot.docs.length;
+  }
 }
