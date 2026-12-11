@@ -13,23 +13,9 @@ class SignInUseCases {
   SignInUseCases(this._repo);
   Future<ApiResult<void>> signIn({required SignInReqEntity signIn}) async {
     final String identity = signIn.email!.value.trim();
-    bool isEmail = identity.contains('@');
-    String? emailToUse;
-    if (isEmail) {
-      emailToUse = identity;
-    } else {
-      final res = await _repo.getEmail(username: identity);
-      res.mapOrNull(
-        success: (emailRes) {
-          emailToUse = emailRes.data?.email ?? '';
-        },
-        failure: (errorInfo) {
-          return errorInfo;
-        },
-      );
-    }
+    // لا يوجد خادم لتحويل اسم المستخدم إلى بريد؛ الحقل بريد إلكتروني.
     final res = await _repo.signIn(
-      signIn: signIn.copyWith(email: IdentityInput.dirty(emailToUse ?? '')),
+      signIn: signIn.copyWith(email: IdentityInput.dirty(identity)),
     );
     return res.when(
       success: (_) async {
