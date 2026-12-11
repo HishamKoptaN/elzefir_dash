@@ -16,22 +16,16 @@ class PasswordRequirementTile extends StatelessWidget {
   Widget build(BuildContext context) {
     final colorScheme = Theme.of(context).colorScheme;
     return Padding(
-      padding: EdgeInsets.only(top: 2.h),
-      child: Row(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          SizedBox(width: 4.w),
-          Text(
-            text,
-            style: TextStyle(
-              fontSize: 16.sp,
-              color: isSatisfied
-                  ? colorScheme.primary
-                  : colorScheme.onSurfaceVariant,
-              fontWeight: isSatisfied ? FontWeight.bold : FontWeight.normal,
-            ),
-          ),
-        ],
+      padding: EdgeInsets.only(top: 2.h, left: 4.w),
+      child: Text(
+        text,
+        style: TextStyle(
+          fontSize: 16.sp,
+          color: isSatisfied
+              ? colorScheme.primary
+              : colorScheme.onSurfaceVariant,
+          fontWeight: isSatisfied ? FontWeight.bold : FontWeight.normal,
+        ),
       ),
     );
   }
