@@ -41,22 +41,32 @@ class SignUpActions extends StatelessWidget {
         Row(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            Text(
-              'لديك حساب ؟',
-              style: TextStyle(
-                fontSize: 28.sp,
-                fontWeight: FontWeight.w700,
-                color: context.colorScheme.primary,
+            Flexible(
+              child: FittedBox(
+                fit: BoxFit.scaleDown,
+                child: Text(
+                  'لديك حساب ؟',
+                  style: TextStyle(
+                    fontSize: 28.sp,
+                    fontWeight: FontWeight.w700,
+                    color: context.colorScheme.primary,
+                  ),
+                ),
               ),
             ),
-            customAuthTextBtn(
-              context: context,
-              onPressed: () {
-                NavigationService.goNamed(
+            Flexible(
+              child: FittedBox(
+                fit: BoxFit.scaleDown,
+                child: customAuthTextBtn(
                   context: context,
-                  routeName: SignInView.routeName,
-                );
-              },
+                  onPressed: () {
+                    NavigationService.goNamed(
+                      context: context,
+                      routeName: SignInView.routeName,
+                    );
+                  },
+                ),
+              ),
             ),
           ],
         ),
