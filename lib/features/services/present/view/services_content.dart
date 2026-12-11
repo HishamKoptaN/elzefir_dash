@@ -5,6 +5,7 @@ import '../../domain/service_entity.dart';
 import '../blocs/services_cubit.dart';
 import '../blocs/services_state.dart';
 import '../form/service_form.dart';
+import '../services_feedback.dart';
 import '../widgets/service_card.dart';
 
 class ServicesContent extends StatelessWidget {
@@ -18,7 +19,7 @@ class ServicesContent extends StatelessWidget {
           ServiceForm(service: service, nextOrder: cubit.state.services.length),
     );
     if (result == null || !context.mounted) return;
-    await cubit.save(result);
+    await context.guardServiceAction(cubit.save(result));
   }
 
   Future<void> _delete(BuildContext context, ServiceEntity service) async {
@@ -40,7 +41,9 @@ class ServicesContent extends StatelessWidget {
       ),
     );
     if (confirmed != true || !context.mounted) return;
-    await context.read<ServicesCubit>().delete(service.id);
+    await context.guardServiceAction(
+      context.read<ServicesCubit>().delete(service.id),
+    );
   }
 
   @override
