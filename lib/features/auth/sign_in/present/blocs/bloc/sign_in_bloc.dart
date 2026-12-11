@@ -1,4 +1,3 @@
-import 'dart:async';
 import 'package:bloc/bloc.dart';
 import 'package:form_inputs/form_inputs.dart';
 import 'package:formz/formz.dart';
@@ -9,8 +8,6 @@ import '../../../../../../../core/networking/api_result.dart';
 import '../../../../../../core/errors/error_handler.dart';
 import '../../../../../../core/errors/models/error_info.dart';
 import '../../../../auth/present/blocs/auth_bloc/auth_bloc.dart';
-import '../../../../sign_up/domain/entities/sign_up_req_entity.dart';
-import '../../../../sign_up/domain/use_cases/sign_up_use_cases.dart';
 import '../../../domain/entities/sign_in_req_entity.dart';
 import '../../../domain/use_cases/sign_in_use_cases.dart';
 import 'package:firebase_auth/firebase_auth.dart';
@@ -122,12 +119,7 @@ class SignInBloc extends Bloc<SignInEvent, SignInState> {
                     smsCode: state.signIn.smsCode ?? '',
                   ),
                 );
-                getIt<SignUpUseCases>().signUp(signUpReq: SignUpReqEntity());
-                final completer = Completer<void>();
-                getIt<AuthBloc>().add(
-                  AuthEvent.authToken(onComplete: completer),
-                );
-                await completer.future;
+                getIt<AuthBloc>().add(const AuthEvent.emitAuthenticated());
                 _emitCustomLoaded(emit: emit, signIn: SignInReqEntity.init());
               } catch (e, stackTrace) {
                 emit(
