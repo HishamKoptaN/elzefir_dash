@@ -1,5 +1,6 @@
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
+
 import '../../models/error_info.dart';
 import '../error_mapper.dart';
 
@@ -67,6 +68,12 @@ class FirebaseErrorMapper implements ErrorMapper {
         return 'طريقة تسجيل الدخول غير مرتبطة بهذا الحساب.';
       case 'requires-recent-login':
         return 'يرجى تسجيل الدخول مرة أخرى لإتمام هذه العملية.';
+      case 'internal-error':
+        return 'حدث خطأ داخلي في خدمة المصادقة. حاول لاحقاً.';
+      case 'multi-factor-auth-required':
+        return 'يتطلب هذا الحساب التحقق بخطوتين.';
+      case 'missing-password':
+        return 'يرجى إدخال كلمة المرور.';
       default:
         return 'حدث خطأ غير متوقع. الرجاء المحاولة مرة أخرى';
     }
