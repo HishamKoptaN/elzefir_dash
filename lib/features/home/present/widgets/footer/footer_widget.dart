@@ -107,9 +107,13 @@ class FooterTitleWidget extends StatelessWidget {
           ),
         ),
         SizedBox(width: 12.w),
-        Text(
-          'مطعم أسماك الزفر',
-          style: context.textTheme.titleLarge?.copyWith(color: Colors.white),
+        Expanded(
+          child: Text(
+            'مطعم أسماك الزفر',
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+            style: context.textTheme.titleLarge?.copyWith(color: Colors.white),
+          ),
         ),
       ],
     );
@@ -160,10 +164,9 @@ Widget buildFontAwesomeIconsContactItem(
   return InkWell(
     onTap: onTap,
     child: Row(
-      mainAxisSize: .min,
       children: [
         Container(
-          padding: .all(30.sp),
+          padding: .all(10.sp),
           margin: .only(left: 8.w),
           decoration: BoxDecoration(
             color: Colors.white.withValues(alpha: 0.08),
@@ -175,7 +178,8 @@ Widget buildFontAwesomeIconsContactItem(
         Expanded(
           child: Text(
             text,
-            overflow: .visible,
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
             style: context.textTheme.labelLarge?.copyWith(
               color: Colors.white70,
             ),
