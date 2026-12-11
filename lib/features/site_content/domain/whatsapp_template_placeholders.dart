@@ -4,6 +4,7 @@
 /// الداشبورد قبل الحفظ.
 const Map<String, Set<String>> whatsappTemplatePlaceholders = {
   'hero_order_whatsapp_message': {},
+  'product_order_whatsapp_message': {'product', 'quantity'},
   'offer_whatsapp_message': {'offer_title'},
   'settlement_whatsapp_message': {
     'name',
