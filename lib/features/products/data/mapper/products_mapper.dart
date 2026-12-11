@@ -68,7 +68,9 @@ extension ProductUpsertReqEntityToModel on ProductUpsertReqEntity {
       description: description?.value,
       price: parsePriceNumber(price?.value ?? ''),
       priceUnit: priceUnit?.value,
-      settlementTime: int.tryParse(settlementTime?.value.trim() ?? ''),
+      settlementTime: ProductUpsertReqEntity.tryParseSettlementTime(
+        settlementTime?.value,
+      ),
       image: imageUrl?.value,
       categoryId: categoryId?.value,
       isFeatured: isFeatured,

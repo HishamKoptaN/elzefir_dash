@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class CustomDividerWidget extends StatelessWidget {
-  CustomDividerWidget({
+  const CustomDividerWidget({
     super.key,
     this.thickness,
   });

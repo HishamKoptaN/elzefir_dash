@@ -3,6 +3,7 @@ import 'package:flutter/foundation.dart';
 import '../../data/site_content_data_src.dart';
 import '../../domain/site_content_field.dart';
 import '../../domain/fields/site_content_fields.dart';
+import '../../domain/whatsapp_template_placeholders.dart';
 
 /// يحمل نصوص الموقع القابلة للتحرير، ويقارنها بالنسخة المحفوظة لتفعيل زر الحفظ.
 class SiteContentController extends ChangeNotifier {
@@ -21,9 +22,13 @@ class SiteContentController extends ChangeNotifier {
   bool get isLoading => _loading;
   bool get isSaving => _saving;
   Object? get error => _error;
+  bool get hasTemplateErrors => _values.entries.any(
+    (entry) => unknownTemplatePlaceholders(entry.key, entry.value).isNotEmpty,
+  );
   bool get canSave =>
       !_saving &&
       !_loading &&
+      !hasTemplateErrors &&
       _values.entries.any((entry) => entry.value != (_saved[entry.key] ?? ''));
 
   String valueOf(String key) => _values[key] ?? '';

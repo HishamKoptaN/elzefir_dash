@@ -37,7 +37,7 @@ class AuthRepoImpl implements AuthRepo {
         return ApiResult.failure(errorInfo: ErrorHandler.handle(e, st));
       }
     }
-    return signOut();
+    return firebaseSignOut();
   }
 
   @override
