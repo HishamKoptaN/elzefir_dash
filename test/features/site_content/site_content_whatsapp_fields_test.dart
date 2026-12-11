@@ -88,4 +88,7 @@ class _FakeSiteContentDataSrc implements SiteContentDataSrc {
   Future<void> save(Map<String, dynamic> values) async {
     saved = Map<String, dynamic>.from(values);
   }
+
+  @override
+  Future<int> deletePredictions() async => 0;
 }
