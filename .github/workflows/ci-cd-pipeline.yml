@@ -4,8 +4,12 @@ on:
     branches:
       - '**'
   workflow_dispatch:
+env:
+  force_javascript_actions_to_node24: true
+  actions_allow_use_unsecure_node_version: true
 permissions:
   contents: write
+  checks: write
   pull-requests: write
 jobs:
   auto_pr:
@@ -14,4 +18,16 @@ jobs:
       contents: write
       pull-requests: write
     uses: HishamKoptaN/ci_cd_pipeline/.github/workflows/auto-pr.yml@prod
+    secrets: inherit
+  # فرع المهمة (prefix/name) لا ينشر مباشرة: بيئته لا تحمل سر النشر، والنشر
+  # المباشر من فرع غير مدموج يطمس موقع dev. فروع النشر بلا '/' في اسمها.
+  web_pipeline:
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      !contains(github.ref_name, '/')
+    permissions:
+      contents: write
+      checks: write
+      pull-requests: write
+    uses: HishamKoptaN/ci_cd_pipeline/.github/workflows/50-firebase-hosting.yml@prod
     secrets: inherit
