@@ -33,6 +33,7 @@ ProductUpsertReqEntity _initialReq(ProductEntity? product) {
     isFeatured: product?.isFeatured ?? false,
     isMostRequested: product?.isMostRequested ?? false,
     enabled: product?.available ?? true,
+    availableWeights: product?.availableWeights ?? const [],
     categoryId: .dirty(value: product?.category.id.toString() ?? ''),
   );
 }
