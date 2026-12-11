@@ -54,19 +54,18 @@ class FooterContactsItems extends StatelessWidget {
           },
         ),
         SizedBox(height: 20.h),
-        Row(
-          mainAxisAlignment: .center,
+        Wrap(
+          alignment: .center,
           crossAxisAlignment: .center,
-          spacing: 40.w,
+          spacing: 12.w,
+          runSpacing: 8.h,
           children: [
             buildSocialIcon(Icons.facebook, () {
               execuateLaunchUrl('https://www.facebook.com/ELZEFIR');
             }),
-            SizedBox(width: 12.w),
             buildFontAwesomeSocialIcon(FontAwesomeIcons.tiktok, () {
               execuateLaunchUrl('https://www.tiktok.com/@elzefir_fish');
             }),
-            SizedBox(width: 12.w),
             buildFontAwesomeSocialIcon(FontAwesomeIcons.instagram, () {
               execuateLaunchUrl('https://www.snapchat.com/@elzefir_fish');
             }),
