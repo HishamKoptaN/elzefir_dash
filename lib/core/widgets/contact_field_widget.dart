@@ -107,12 +107,14 @@ class ContactFieldWidget extends StatelessWidget {
                         ),
                       )
                     else
-                      Text(
-                        value,
-                        style: TextStyle(
-                          fontSize: 20.sp,
-                          color: context.colorScheme.onSurface.withValues(alpha: 0.6),
-                          fontWeight: FontWeight.w400,
+                      Expanded(
+                        child: Text(
+                          value,
+                          style: TextStyle(
+                            fontSize: 20.sp,
+                            color: context.colorScheme.onSurface.withValues(alpha: 0.6),
+                            fontWeight: FontWeight.w400,
+                          ),
                         ),
                       ),
                   ],
