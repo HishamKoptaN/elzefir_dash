@@ -34,7 +34,7 @@ class ResetPassView extends StatelessWidget {
                 );
               },
               failure: (error) {
-                context.showSuccessSnackBar(
+                context.showErrorSnackBar(
                   title: "فشل",
                   message: "فشل في تغيير كلمة المرور",
                 );
@@ -47,7 +47,7 @@ class ResetPassView extends StatelessWidget {
                 return Center(
                   child: ConstrainedBox(
                     constraints: BoxConstraints(maxWidth: 375),
-                    child: Padding(
+                    child: SingleChildScrollView(
                       padding: const EdgeInsets.only(top: 50),
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.center,
