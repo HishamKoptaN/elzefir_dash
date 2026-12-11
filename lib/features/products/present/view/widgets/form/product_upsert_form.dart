@@ -13,6 +13,7 @@ import 'package:alzefr_dash/features/products/domain/entities/product_upsert_req
 import '../../../blocs/product_upsert_bloc/product_upsert_bloc.dart';
 import 'product_flags_fields.dart';
 import 'product_form_fields.dart';
+import 'product_weights_field.dart';
 
 class ProductUpsertForm extends StatelessWidget {
   const ProductUpsertForm({
@@ -59,6 +60,7 @@ class ProductUpsertForm extends StatelessWidget {
                     ),
                     ProductFormFields(req: req),
                     ProductFlagsFields(req: req),
+                    ProductWeightsField(req: req),
                     if (status == FormzSubmissionStatus.failure ||
                         req.title?.isNotValid == true ||
                         req.description?.isNotValid == true)
