@@ -30,6 +30,7 @@ abstract class ProductUpsertReqEntity with _$ProductUpsertReqEntity {
     bool? isFeatured,
     bool? isMostRequested,
     bool? enabled,
+    @Default(<double>[]) List<double> availableWeights,
   }) = _ProductUpsertReqEntity;
 
   bool isEdited({required ProductUpsertReqEntity original}) {
@@ -44,7 +45,8 @@ abstract class ProductUpsertReqEntity with _$ProductUpsertReqEntity {
         categoryId?.value.trim() != original.categoryId?.value.trim() ||
         isFeatured != original.isFeatured ||
         isMostRequested != original.isMostRequested ||
-        enabled != original.enabled;
+        enabled != original.enabled ||
+        availableWeights.join(',') != original.availableWeights.join(',');
   }
 
   /// يقرر ما إذا كان يمكن حفظ المنتج بعد اكتمال البيانات وصحتها ووجود تغيير.

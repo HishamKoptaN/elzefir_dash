@@ -22,6 +22,9 @@ _ProductModel _$ProductModelFromJson(Map<String, dynamic> json) =>
       category: json['category'] == null
           ? null
           : CategoryModel.fromJson(json['category'] as Map<String, dynamic>),
+      availableWeights: (json['availableWeights'] as List<dynamic>?)
+          ?.map((e) => (e as num).toDouble())
+          .toList(),
     );
 
 Map<String, dynamic> _$ProductModelToJson(_ProductModel instance) =>
@@ -38,6 +41,7 @@ Map<String, dynamic> _$ProductModelToJson(_ProductModel instance) =>
       'isMostRequested': instance.isMostRequested,
       'available': instance.available,
       'category': instance.category,
+      'availableWeights': instance.availableWeights,
     };
 
 _AdditionModel _$AdditionModelFromJson(Map<String, dynamic> json) =>

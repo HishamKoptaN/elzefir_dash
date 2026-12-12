@@ -19,6 +19,7 @@ abstract class ProductModel with _$ProductModel {
     bool? isMostRequested,
     bool? available,
     CategoryModel? category,
+    List<double>? availableWeights,
   }) = _ProductModel;
 
   factory ProductModel.fromJson(Map<String, dynamic> json) =>

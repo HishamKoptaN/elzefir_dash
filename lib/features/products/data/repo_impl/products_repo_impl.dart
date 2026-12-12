@@ -174,6 +174,7 @@ class ProductsRepoImpl implements ProductsRepo {
           'isFeatured': isFeatured,
           'isMostRequested': isMostRequested,
           'available': available,
+          'availableWeights': req.availableWeights,
           'category_id': ?categoryId,
           // Keep the previous image when the form was saved without picking one.
           if (image.isNotEmpty) 'image': image,
@@ -194,6 +195,7 @@ class ProductsRepoImpl implements ProductsRepo {
           available: available,
           image: image,
           category: CategoryEntity(id: categoryId ?? 0),
+          availableWeights: req.availableWeights,
         ),
       );
     } catch (e, s) {
