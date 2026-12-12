@@ -1,16 +1,13 @@
 import 'package:alzefr_dash/core/networking/api_result.dart';
-import 'package:alzefr_dash/core/services/presigned_image_uploader.dart';
 import 'package:alzefr_dash/features/products/data/mapper/products_mapper.dart';
 import 'package:alzefr_dash/features/products/domain/entities/product_entity.dart';
 import 'package:alzefr_dash/features/products/domain/entities/product_upsert_req_entity.dart';
 import 'package:alzefr_dash/features/products/domain/repo/products_repo.dart';
 import 'package:alzefr_dash/features/products/domain/use_cases/products_use_cases.dart';
 import 'package:alzefr_dash/features/products/present/blocs/product_upsert_bloc/product_upsert_bloc.dart';
-import 'package:alzefr_dash/features/profile/domain/entities/presigned_url_entity.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:form_inputs/form_inputs.dart';
 import 'package:formz/formz.dart';
-import 'package:image_picker/image_picker.dart';
 
 class _FakeProductsRepo implements ProductsRepo {
   ProductUpsertReqEntity? lastUpsert;
@@ -18,20 +15,6 @@ class _FakeProductsRepo implements ProductsRepo {
   @override
   Future<ApiResult<List<ProductEntity>>> get() async =>
       const ApiResult.success(data: []);
-
-  @override
-  Future<ApiResult<PresignedUrlEntity>> presignedImageUrl({
-    required String extension,
-    required String productId,
-  }) async =>
-      throw UnimplementedError('not needed in this test');
-
-  @override
-  Future<ApiResult<UploadedImage>> uploadImage({
-    required PresignedUrlEntity link,
-    required XFile image,
-  }) async =>
-      throw UnimplementedError('not needed in this test');
 
   @override
   Future<ApiResult<ProductEntity>> upsert({
