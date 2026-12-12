@@ -16,14 +16,14 @@
 
 | المسار | الكاتب | القارئ | الحقول |
 |---|---|---|---|
-| `products/{id}` | الداشبورد | الموقع | `id`, `name`, `title`, `description`, `price`, `priceUnit`, `image`, `category_id`, `isFeatured`, `isMostRequested` |
+| `products/{id}` | الداشبورد | الموقع | `id`, `name`, `title`, `description`, `price`, `priceUnit`, `settlementTime`, `image`, `category_id`, `isFeatured`, `isMostRequested`, `available`, `availableWeights` |
 | `categories/{id}` | الداشبورد | الموقع | `id`, `name`, `image` |
 | `settings/working_hours` | الداشبورد | الموقع | `days`, `open`, `close`, `updatedAt` |
 | `settings/general` | الداشبورد | الموقع | مفاتيح المحتوى أدناه |
 | `stats/visitors` | الموقع | الداشبورد | `firstSeenAt`, `lastSeenAt`, `visits` |
 | `visitors/{id}` | الموقع | الداشبورد | `firstSeenAt`, `lastSeenAt`, `visits` |
 
-`priceUnit` الفارغ يعني «كجم».
+`priceUnit` الفارغ يعني «كجم». `availableWeights` قائمة أوزان الطلب المتاحة لهذا المنتج بالكيلو (مثل `[0.5, 1]`)؛ القائمة الفارغة أو غيابها تعني كل الأوزان.
 
 ## مفاتيح `settings/general` (79 مفتاحاً)
 
