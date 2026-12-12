@@ -41,7 +41,7 @@ import '../../features/auth/forgot_password/data/repo/forgot_password_repo_impl.
 import '../../features/auth/forgot_password/domain/repo/forgot_pass_repo.dart'
     as _i614;
 import '../../features/auth/forgot_password/domain/usecases/send_pass_reset_email_usecase.dart'
-    as _i629;
+    as _i630;
 import '../../features/auth/forgot_password/present/bloc/forgot_pass_bloc.dart'
     as _i154;
 import '../../features/auth/reset_password/data/repo/reset_pass_repo_impl.dart'
@@ -87,7 +87,7 @@ import '../../features/categories/present/blocs/category_upsert_bloc/category_up
     as _i732;
 import '../../features/home/data/data_sources/home_api.dart' as _i927;
 import '../../features/home/data/data_sources/home_data_src.dart' as _i861;
-import '../../features/home/data/data_sources/home_data_src_imp.dart' as _i105;
+import '../../features/home/data/data_sources/home_data_src_imp.dart' as _i629;
 import '../../features/home/data/repo/home_repo.dart' as _i429;
 import '../../features/home/domain/repo_impl/home_repo_impl.dart' as _i576;
 import '../../features/home/domain/use_cases/home_use_cases.dart' as _i357;
@@ -102,7 +102,6 @@ import '../../features/notifications/domain/usecases/notifications_use_cases.dar
     as _i139;
 import '../../features/notifications/present/bloc/notifications_bloc.dart'
     as _i781;
-import '../../features/products/data/data_sources/products_api.dart' as _i832;
 import '../../features/products/data/repo_impl/products_repo_impl.dart'
     as _i249;
 import '../../features/products/domain/repo/products_repo.dart' as _i482;
@@ -120,6 +119,7 @@ import '../../features/profile/present/bloc/profile_bloc.dart' as _i475;
 import '../events/pusher_event_bus.dart' as _i235;
 import '../networking/network_info.dart' as _i303;
 import '../services/auth_storage_service.dart' as _i250;
+import '../services/cloudinary_image_uploader.dart' as _i952;
 import '../services/presigned_image_uploader.dart' as _i1053;
 import '../services/pusher_service.dart' as _i41;
 import '../services/token_service.dart' as _i227;
@@ -172,8 +172,12 @@ _i174.GetIt init(
   gh.lazySingleton<_i1033.AnalyticsRepo>(
     () => _i804.AnalyticsRepoImpl(gh<_i356.AnalyticsDataSource>()),
   );
+  gh.lazySingleton<_i482.ProductsRepo>(() => _i249.ProductsRepoImpl());
   gh.singleton<_i497.AnalyticsUseCases>(
     () => _i497.AnalyticsUseCases(gh<_i1033.AnalyticsRepo>()),
+  );
+  gh.singleton<_i956.ProductsUseCase>(
+    () => _i956.ProductsUseCase(productsRepo: gh<_i482.ProductsRepo>()),
   );
   gh.singleton<_i41.PusherService>(
     () => _i41.PusherService(gh<_i158.TokenStorage>(), gh<_i1017.EventBus>()),
@@ -191,6 +195,13 @@ _i174.GetIt init(
   gh.lazySingleton<_i614.ForgotPassRepo>(
     () => _i877.ForgotPasswordRepositoryImpl(gh<_i59.FirebaseAuth>()),
   );
+  gh.singleton<_i340.ProductsBloc>(
+    () => _i340.ProductsBloc(useCases: gh<_i956.ProductsUseCase>()),
+  );
+  gh.lazySingleton<_i838.ProductUpsertBloc>(
+    () =>
+        _i838.ProductUpsertBloc(productsUseCases: gh<_i956.ProductsUseCase>()),
+  );
   gh.lazySingleton<_i685.ResetPassRepo>(
     () => _i1010.ResetPasswordRepositoryImpl(gh<_i59.FirebaseAuth>()),
   );
@@ -205,6 +216,9 @@ _i174.GetIt init(
     ),
     instanceName: 'authDio',
   );
+  gh.lazySingleton<_i952.CloudinaryImageUploader>(
+    () => _i952.CloudinaryImageUploader(gh<_i361.Dio>(instanceName: 's3Dio')),
+  );
   gh.lazySingleton<_i1053.PresignedImageUploader>(
     () => _i1053.PresignedImageUploader(gh<_i361.Dio>(instanceName: 's3Dio')),
   );
@@ -218,12 +232,14 @@ _i174.GetIt init(
   gh.lazySingleton<_i992.ResetPassUseCases>(
     () => _i992.ResetPassUseCases(gh<_i685.ResetPassRepo>()),
   );
-  gh.lazySingleton<_i832.ProductsApi>(() => _i832.ProductsApi(gh<_i361.Dio>()));
   gh.lazySingleton<_i191.ProfileApi>(() => _i191.ProfileApi(gh<_i361.Dio>()));
   gh.singleton<_i680.CategoriesApi>(() => _i680.CategoriesApi(gh<_i361.Dio>()));
   gh.singleton<_i927.HomeApi>(() => _i927.HomeApi(gh<_i361.Dio>()));
   gh.singleton<_i352.NotificationsApi>(
     () => _i352.NotificationsApi(gh<_i361.Dio>()),
+  );
+  gh.singleton<_i861.HomeDataSrc>(
+    () => _i629.HomeDataSrcImpl(api: gh<_i927.HomeApi>()),
   );
   gh.singleton<_i976.AuthApi>(
     () => _i976.AuthApi(gh<_i361.Dio>(instanceName: 'authDio')),
@@ -234,14 +250,14 @@ _i174.GetIt init(
   gh.lazySingleton<_i552.SignUpApi>(
     () => _i552.SignUpApi(gh<_i361.Dio>(instanceName: 'authDio')),
   );
-  gh.factory<_i629.SendPassResetEmailUseCase>(
-    () => _i629.SendPassResetEmailUseCase(gh<_i614.ForgotPassRepo>()),
+  gh.factory<_i630.SendPassResetEmailUseCase>(
+    () => _i630.SendPassResetEmailUseCase(gh<_i614.ForgotPassRepo>()),
   );
   gh.singleton<_i967.NotificationsRepo>(
     () => _i666.NotificationsRepoImpl(gh<_i352.NotificationsApi>()),
   );
   gh.factory<_i154.ForgotPassBloc>(
-    () => _i154.ForgotPassBloc(gh<_i629.SendPassResetEmailUseCase>()),
+    () => _i154.ForgotPassBloc(gh<_i630.SendPassResetEmailUseCase>()),
   );
   gh.lazySingleton<_i192.ResetPassBloc>(
     () => _i192.ResetPassBloc(gh<_i992.ResetPassUseCases>()),
@@ -257,8 +273,8 @@ _i174.GetIt init(
       gh<_i552.SignUpApi>(),
     ),
   );
-  gh.singleton<_i861.HomeDataSrc>(
-    () => _i105.HomeDataSrcImpl(api: gh<_i927.HomeApi>()),
+  gh.singleton<_i429.HomeRepo>(
+    () => _i576.HomeRepoImpl(gh<_i861.HomeDataSrc>()),
   );
   gh.singleton<_i66.CategoriesRepo>(
     () => _i918.CategoriesRepoImpl(
@@ -269,6 +285,9 @@ _i174.GetIt init(
   );
   gh.lazySingleton<_i995.ProfileUseCases>(
     () => _i995.ProfileUseCases(gh<_i364.ProfileRepo>()),
+  );
+  gh.singleton<_i357.HomeUseCases>(
+    () => _i357.HomeUseCases(homeRepo: gh<_i429.HomeRepo>()),
   );
   gh.lazySingleton<_i251.SignUpUseCases>(
     () => _i251.SignUpUseCases(gh<_i871.SignUpRepo>()),
@@ -284,20 +303,11 @@ _i174.GetIt init(
       gh<_i250.AuthStorageService>(),
     ),
   );
-  gh.lazySingleton<_i482.ProductsRepo>(
-    () => _i249.ProductsRepoImpl(
-      gh<_i832.ProductsApi>(),
-      gh<_i1053.PresignedImageUploader>(),
-    ),
-  );
   gh.singleton<_i139.NotificationsUseCases>(
     () => _i139.NotificationsUseCases(gh<_i967.NotificationsRepo>()),
   );
   gh.singleton<_i900.CategoriesUseCases>(
     () => _i900.CategoriesUseCases(categoriesRepo: gh<_i66.CategoriesRepo>()),
-  );
-  gh.singleton<_i956.ProductsUseCase>(
-    () => _i956.ProductsUseCase(productsRepo: gh<_i482.ProductsRepo>()),
   );
   gh.lazySingleton<_i226.SignUpBloc>(
     () => _i226.SignUpBloc(signUpUseCases: gh<_i251.SignUpUseCases>()),
@@ -319,24 +329,14 @@ _i174.GetIt init(
       gh<_i805.SignInApi>(),
     ),
   );
-  gh.singleton<_i340.ProductsBloc>(
-    () => _i340.ProductsBloc(useCases: gh<_i956.ProductsUseCase>()),
-  );
-  gh.lazySingleton<_i838.ProductUpsertBloc>(
-    () =>
-        _i838.ProductUpsertBloc(productsUseCases: gh<_i956.ProductsUseCase>()),
-  );
   gh.singleton<_i781.NotificationsBloc>(
     () => _i781.NotificationsBloc(gh<_i139.NotificationsUseCases>()),
   );
-  gh.singleton<_i429.HomeRepo>(
-    () => _i576.HomeRepoImpl(gh<_i861.HomeDataSrc>()),
+  gh.singleton<_i481.HomeBloc>(
+    () => _i481.HomeBloc(homeUseCases: gh<_i357.HomeUseCases>()),
   );
   gh.singleton<_i151.AuthUseCases>(
     () => _i151.AuthUseCases(authRepo: gh<_i610.AuthRepo>()),
-  );
-  gh.singleton<_i357.HomeUseCases>(
-    () => _i357.HomeUseCases(homeRepo: gh<_i429.HomeRepo>()),
   );
   gh.lazySingleton<_i941.SignInUseCases>(
     () => _i941.SignInUseCases(gh<_i305.SignInRepo>()),
@@ -344,9 +344,6 @@ _i174.GetIt init(
   gh.singleton<_i711.AuthBloc>(() => _i711.AuthBloc(gh<_i151.AuthUseCases>()));
   gh.lazySingleton<_i913.SignInBloc>(
     () => _i913.SignInBloc(signInUseCases: gh<_i941.SignInUseCases>()),
-  );
-  gh.singleton<_i481.HomeBloc>(
-    () => _i481.HomeBloc(homeUseCases: gh<_i357.HomeUseCases>()),
   );
   return getIt;
 }
