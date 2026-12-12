@@ -23,6 +23,14 @@ class SignInForm extends StatelessWidget {
     required this.formzSubmissionStatus,
   });
 
+  /// أحدث حالة من الـ bloc: يمنع فقدان حقل عند تغيير آخر قبل إعادة البناء.
+  SignInReqEntity _latest(SignInReqEntity fallback) {
+    return getIt<SignInBloc>().state.maybeWhen(
+      loaded: (signIn, _) => signIn,
+      orElse: () => fallback,
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     return Form(
@@ -36,7 +44,7 @@ class SignInForm extends StatelessWidget {
             onChanged: (v) {
               getIt<SignInBloc>().add(
                 SignInEvent.dataChanged(
-                  signIn: signIn.copyWith(email: IdentityInput.dirty(v ?? '')),
+                  signIn: _latest(signIn).copyWith(email: IdentityInput.dirty(v ?? '')),
                 ),
               );
             },
@@ -59,7 +67,7 @@ class SignInForm extends StatelessWidget {
             onChanged: (v) {
               getIt<SignInBloc>().add(
                 SignInEvent.dataChanged(
-                  signIn: signIn.copyWith(
+                  signIn: _latest(signIn).copyWith(
                     password: PasswordFormInput.dirty(v ?? ''),
                   ),
                 ),
@@ -69,7 +77,7 @@ class SignInForm extends StatelessWidget {
             onToggleObscure: () {
               getIt<SignInBloc>().add(
                 SignInEvent.dataChanged(
-                  signIn: signIn.copyWith(
+                  signIn: _latest(signIn).copyWith(
                     obscurePassword: !signIn.obscurePassword,
                   ),
                 ),
@@ -103,7 +111,7 @@ class SignInForm extends StatelessWidget {
                   onChanged: (v) {
                     getIt<SignInBloc>().add(
                       SignInEvent.dataChanged(
-                        signIn: signIn.copyWith(rememberMe: v!),
+                        signIn: _latest(signIn).copyWith(rememberMe: v!),
                       ),
                     );
                   },
