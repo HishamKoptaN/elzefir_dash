@@ -13,6 +13,7 @@ import 'package:path_provider/path_provider.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
 import 'package:intl/intl.dart' as intl;
 import 'package:intl/intl_standalone.dart';
 
@@ -26,6 +27,10 @@ import 'package:device_preview/device_preview.dart';
 Future<void> main() async {
   try {
     WidgetsFlutterBinding.ensureInitialized();
+    // شجرة semantics اختيارية عبر الرابط: تفيد الوصول واختبار الواجهة آلياً.
+    if (kIsWeb && Uri.base.queryParameters['semantics'] == 'true') {
+      SemanticsBinding.instance.ensureSemantics();
+    }
     if (Firebase.apps.isEmpty) {
       await Firebase.initializeApp(options: EnvConfig.config.firebaseOptions);
       // await FirebaseMessagingService.initialize();
