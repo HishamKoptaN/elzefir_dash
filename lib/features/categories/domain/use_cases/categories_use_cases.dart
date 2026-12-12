@@ -66,61 +66,10 @@ class CategoriesUseCases {
         );
       }
     }
-    final link = await categoriesRepo.presignedImageUrl(
-      extension: extension,
-      categoryId: (req.id ?? 0).toString(),
-    );
-
-    return await link.when(
-      success: (presignedUrl) async {
-        if (presignedUrl == null) {
-          return ApiResult.failure(
-            errorInfo: const ErrorInfo(message: 'لم يُرجع الخادم رابط الرفع'),
-          );
-        }
-
-        final uploaded = await categoriesRepo.uploadImage(
-          link: presignedUrl,
-          image: image,
-        );
-
-        return await uploaded.when(
-          success: (storedImage) async {
-            final filePath =
-                storedImage?.filePath ?? presignedUrl.filePath ?? '';
-            if (filePath.isEmpty) {
-              return ApiResult.failure(
-                errorInfo: const ErrorInfo(
-                  message: 'لم يُرجع الخادم مسار الصورة',
-                ),
-              );
-            }
-            return await categoriesRepo.upsert(
-              req: req.copyWith(
-                imageUrl: GenericFormInput.dirty(value: filePath),
-              ),
-            );
-          },
-          failure: (errorInfo) async {
-            return ApiResult.failure(
-              errorInfo: errorInfo.copyWith(
-                message: errorInfo.message.isEmpty
-                    ? 'فشل رفع صورة التصنيف'
-                    : errorInfo.message,
-              ),
-            );
-          },
-        );
-      },
-      failure: (errorInfo) async {
-        return ApiResult.failure(
-          errorInfo: errorInfo.copyWith(
-            message: errorInfo.message.isEmpty
-                ? 'فشل طلب رابط رفع صورة التصنيف'
-                : errorInfo.message,
-          ),
-        );
-      },
+    return ApiResult.failure(
+      errorInfo: const ErrorInfo(
+        message: 'إعدادات رفع الصور إلى Cloudinary غير مكتملة',
+      ),
     );
   }
 }
