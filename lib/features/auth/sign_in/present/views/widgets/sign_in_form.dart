@@ -117,22 +117,32 @@ class SignInForm extends StatelessWidget {
                   },
                   checkColor: Colors.white,
                 ),
-                Text('تذكرني', style: TextStyle(fontSize: 20.sp)),
+                Flexible(
+                  child: FittedBox(
+                    fit: BoxFit.scaleDown,
+                    child: Text('تذكرني', style: TextStyle(fontSize: 20.sp)),
+                  ),
+                ),
                 Spacer(),
-                TextButton(
-                  onPressed: () { 
-                    NavigationService.pushNamed(
-                      context: context,
-                      routeName: ForgotPassView.routeName,
-                    );
-                  },
-                  child: Text(
-                    'نسيت كلمة المرور',
-                    style: TextStyle(
-                      fontWeight: FontWeight.w700,
-                      fontSize: 22.sp,
-                      color: context.colorScheme.primary,
-                      decoration: TextDecoration.none,
+                Flexible(
+                  child: FittedBox(
+                    fit: BoxFit.scaleDown,
+                    child: TextButton(
+                      onPressed: () {
+                        NavigationService.pushNamed(
+                          context: context,
+                          routeName: ForgotPassView.routeName,
+                        );
+                      },
+                      child: Text(
+                        'نسيت كلمة المرور',
+                        style: TextStyle(
+                          fontWeight: FontWeight.w700,
+                          fontSize: 22.sp,
+                          color: context.colorScheme.primary,
+                          decoration: TextDecoration.none,
+                        ),
+                      ),
                     ),
                   ),
                 ),
