@@ -66,6 +66,18 @@ class SiteContentFields {
       fallback: 'منيو اليوم المختصر وأسعاره',
     ),
     SiteContentField(
+      key: 'product_order_whatsapp_message',
+      label: 'نص واتساب لطلب المنتج',
+      fallback:
+          'طلب منتج من مطعم أسماك الزفر:\n'
+          'المنتج: {product}\n'
+          'الكمية: {quantity}\n'
+          '\n'
+          'ايه تقييمك؟\n'
+          'وهل عندك اقتراحات؟',
+      multiline: true,
+    ),
+    SiteContentField(
       key: 'settlement_title',
       label: 'عنوان قسم تسوية السمك الخارجي',
       fallback: 'تسوية السمك الخارجي',
