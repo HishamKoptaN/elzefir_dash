@@ -70,8 +70,6 @@ import '../../features/auth/sign_up/domain/repo/sign_up_repo.dart' as _i871;
 import '../../features/auth/sign_up/domain/use_cases/sign_up_use_cases.dart'
     as _i251;
 import '../../features/auth/sign_up/present/bloc/sign_up_bloc.dart' as _i226;
-import '../../features/categories/data/data_sources/categories_api.dart'
-    as _i680;
 import '../../features/categories/data/data_sources/categories_data_src.dart'
     as _i289;
 import '../../features/categories/data/data_sources/categories_firestore_data_src.dart'
@@ -176,6 +174,9 @@ _i174.GetIt init(
   gh.singleton<_i497.AnalyticsUseCases>(
     () => _i497.AnalyticsUseCases(gh<_i1033.AnalyticsRepo>()),
   );
+  gh.singleton<_i66.CategoriesRepo>(
+    () => _i918.CategoriesRepoImpl(gh<_i289.CategoriesDataSrc>()),
+  );
   gh.singleton<_i956.ProductsUseCase>(
     () => _i956.ProductsUseCase(productsRepo: gh<_i482.ProductsRepo>()),
   );
@@ -233,13 +234,15 @@ _i174.GetIt init(
     () => _i992.ResetPassUseCases(gh<_i685.ResetPassRepo>()),
   );
   gh.lazySingleton<_i191.ProfileApi>(() => _i191.ProfileApi(gh<_i361.Dio>()));
-  gh.singleton<_i680.CategoriesApi>(() => _i680.CategoriesApi(gh<_i361.Dio>()));
   gh.singleton<_i927.HomeApi>(() => _i927.HomeApi(gh<_i361.Dio>()));
   gh.singleton<_i352.NotificationsApi>(
     () => _i352.NotificationsApi(gh<_i361.Dio>()),
   );
   gh.singleton<_i861.HomeDataSrc>(
     () => _i629.HomeDataSrcImpl(api: gh<_i927.HomeApi>()),
+  );
+  gh.singleton<_i900.CategoriesUseCases>(
+    () => _i900.CategoriesUseCases(categoriesRepo: gh<_i66.CategoriesRepo>()),
   );
   gh.singleton<_i976.AuthApi>(
     () => _i976.AuthApi(gh<_i361.Dio>(instanceName: 'authDio')),
@@ -259,6 +262,16 @@ _i174.GetIt init(
   gh.factory<_i154.ForgotPassBloc>(
     () => _i154.ForgotPassBloc(gh<_i630.SendPassResetEmailUseCase>()),
   );
+  gh.singleton<_i332.CategoriesBloc>(
+    () => _i332.CategoriesBloc(
+      categoriesUseCases: gh<_i900.CategoriesUseCases>(),
+    ),
+  );
+  gh.lazySingleton<_i732.CategoryUpsertBloc>(
+    () => _i732.CategoryUpsertBloc(
+      categoriesUseCases: gh<_i900.CategoriesUseCases>(),
+    ),
+  );
   gh.lazySingleton<_i192.ResetPassBloc>(
     () => _i192.ResetPassBloc(gh<_i992.ResetPassUseCases>()),
   );
@@ -275,13 +288,6 @@ _i174.GetIt init(
   );
   gh.singleton<_i429.HomeRepo>(
     () => _i576.HomeRepoImpl(gh<_i861.HomeDataSrc>()),
-  );
-  gh.singleton<_i66.CategoriesRepo>(
-    () => _i918.CategoriesRepoImpl(
-      gh<_i680.CategoriesApi>(),
-      gh<_i289.CategoriesDataSrc>(),
-      gh<_i1053.PresignedImageUploader>(),
-    ),
   );
   gh.lazySingleton<_i995.ProfileUseCases>(
     () => _i995.ProfileUseCases(gh<_i364.ProfileRepo>()),
@@ -306,21 +312,8 @@ _i174.GetIt init(
   gh.singleton<_i139.NotificationsUseCases>(
     () => _i139.NotificationsUseCases(gh<_i967.NotificationsRepo>()),
   );
-  gh.singleton<_i900.CategoriesUseCases>(
-    () => _i900.CategoriesUseCases(categoriesRepo: gh<_i66.CategoriesRepo>()),
-  );
   gh.lazySingleton<_i226.SignUpBloc>(
     () => _i226.SignUpBloc(signUpUseCases: gh<_i251.SignUpUseCases>()),
-  );
-  gh.singleton<_i332.CategoriesBloc>(
-    () => _i332.CategoriesBloc(
-      categoriesUseCases: gh<_i900.CategoriesUseCases>(),
-    ),
-  );
-  gh.lazySingleton<_i732.CategoryUpsertBloc>(
-    () => _i732.CategoryUpsertBloc(
-      categoriesUseCases: gh<_i900.CategoriesUseCases>(),
-    ),
   );
   gh.lazySingleton<_i305.SignInRepo>(
     () => _i200.SignInRepoImpl(
