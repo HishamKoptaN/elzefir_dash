@@ -5,6 +5,16 @@
 const Map<String, Set<String>> whatsappTemplatePlaceholders = {
   'hero_order_whatsapp_message': {},
   'product_order_whatsapp_message': {'product', 'quantity'},
+  'dish_order_whatsapp_message': {
+    'product_name',
+    'quantity',
+    'weight',
+    'cooking_method',
+    'doneness',
+    'spice',
+    'addons',
+    'total',
+  },
   'offer_whatsapp_message': {'offer_title'},
   'settlement_whatsapp_message': {
     'name',
