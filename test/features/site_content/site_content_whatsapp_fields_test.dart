@@ -12,6 +12,7 @@ void main() {
 
     const keys = [
       'hero_order_whatsapp_message',
+      'dish_order_whatsapp_message',
       'offer_whatsapp_message',
       'settlement_whatsapp_message',
       'cart_whatsapp_header',
@@ -43,6 +44,14 @@ void main() {
     expect(fields['settlement_whatsapp_message']!.fallback, contains('{type}'));
     expect(fields['cart_whatsapp_item']!.fallback, contains('{price_suffix}'));
     expect(fields['cart_whatsapp_item_price']!.fallback, contains('{price}'));
+    expect(
+      fields['dish_order_whatsapp_message']!.fallback,
+      contains('{product_name}'),
+    );
+    expect(
+      fields['dish_order_whatsapp_message']!.fallback,
+      contains('{total}'),
+    );
   });
 
   test('site content controller can save whatsapp template fields', () async {

@@ -66,6 +66,20 @@ class SiteContactFields {
       fallback: 'طلب من مطعم أسماك الزفر:',
     ),
     SiteContentField(
+      key: 'dish_order_whatsapp_message',
+      label: 'نص واتساب - طلب الطبق',
+      fallback: 'طلب طبق من مطعم أسماك الزفر:\n'
+          'الطبق: {product_name}\n'
+          'الكمية: {quantity}\n'
+          'الوزن: {weight} كجم\n'
+          'طريقة الطهي: {cooking_method}\n'
+          'درجة التسوية: {doneness}\n'
+          'مستوى الشطة: {spice}\n'
+          'الإضافات: {addons}\n'
+          'الإجمالي: {total} ج.م',
+      multiline: true,
+    ),
+    SiteContentField(
       key: 'cart_whatsapp_item_count',
       label: 'نص واتساب - عدد الأصناف',
       fallback: 'عدد الأصناف: {count}',
