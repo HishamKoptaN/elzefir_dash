@@ -85,6 +85,7 @@ dependencies:
   freezed: ^4.0.0
   package_info_plus: ^9.0.1
   supabase_flutter: ^2.18.4
+  material_ui: ^1.14.0
 dev_dependencies:
   retrofit_generator: ^10.0.1
   build_runner: ^2.6.0
