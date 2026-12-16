@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../../../../../categories/domain/entities/categories_res_entity.dart';
 import '../../../../domain/entities/product_entity.dart';
