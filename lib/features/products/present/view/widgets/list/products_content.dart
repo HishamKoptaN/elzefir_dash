@@ -64,53 +64,73 @@ class _ProductsContentState extends State<ProductsContent> {
   @override
   Widget build(BuildContext context) {
     final filtered = _filtered;
+    final hasProducts = widget.products.isNotEmpty;
+    // كل الكتل العلوية (العنوان وبطاقات الإحصائيات والبحث والفلتر) داخل
+    // نفس التمرير كـ slivers، فتتلاشى بعيداً مع التمرير وتأخذ القائمة
+    // المساحة الكاملة بدلاً من حجزها ثابتة أعلى الشاشة.
     return Center(
       child: ConstrainedBox(
         constraints: const BoxConstraints(maxWidth: 1200),
-        child: Column(
-          children: [
-            ProductsHeader(count: widget.products.length, onAdd: widget.onAdd),
-            if (widget.products.isNotEmpty)
-              ProductsKpiStrip(
-                products: widget.products,
-                categoryCount: widget.categories.length,
+        child: CustomScrollView(
+          slivers: [
+            SliverToBoxAdapter(
+              child: ProductsHeader(
+                count: widget.products.length,
+                onAdd: widget.onAdd,
               ),
-            if (widget.products.isNotEmpty)
-              ProductsSearchField(
-                onChanged: (value) {
-                  setState(() {
-                    _query = value;
-                  });
-                },
-              ),
-            if (widget.products.isNotEmpty)
-              ProductsCategoryFilter(
-                products: widget.products,
-                categories: widget.categories,
-                selectedId: _categoryId,
-                onSelected: (id) {
-                  setState(() {
-                    _categoryId = id;
-                  });
-                },
-              ),
-            Expanded(
-              child: widget.products.isEmpty
-                  ? EmptyWidget(
-                      icon: Icons.restaurant_menu_outlined,
-                      text: 'لا توجد منتجات بعد',
-                      hint: 'أضف أول منتج ليظهر في المنيو الخاص بمطعمك',
-                      actionText: 'إضافة منتج',
-                      onAction: widget.onAdd,
-                    )
-                  : filtered.isEmpty
-                  ? const EmptyWidget(
-                      icon: Icons.search_off_rounded,
-                      text: 'لا توجد نتائج لبحثك',
-                      hint: 'جرّب كلمة بحث أخرى أو امسح البحث لعرض كل المنتجات',
-                    )
-                  : ProductsWidget(products: filtered),
             ),
+            if (hasProducts)
+              SliverToBoxAdapter(
+                child: ProductsKpiStrip(
+                  products: widget.products,
+                  categoryCount: widget.categories.length,
+                ),
+              ),
+            if (hasProducts)
+              SliverToBoxAdapter(
+                child: ProductsSearchField(
+                  onChanged: (value) {
+                    setState(() {
+                      _query = value;
+                    });
+                  },
+                ),
+              ),
+            if (hasProducts)
+              SliverToBoxAdapter(
+                child: ProductsCategoryFilter(
+                  products: widget.products,
+                  categories: widget.categories,
+                  selectedId: _categoryId,
+                  onSelected: (id) {
+                    setState(() {
+                      _categoryId = id;
+                    });
+                  },
+                ),
+              ),
+            if (!hasProducts)
+              SliverFillRemaining(
+                hasScrollBody: false,
+                child: EmptyWidget(
+                  icon: Icons.restaurant_menu_outlined,
+                  text: 'لا توجد منتجات بعد',
+                  hint: 'أضف أول منتج ليظهر في المنيو الخاص بمطعمك',
+                  actionText: 'إضافة منتج',
+                  onAction: widget.onAdd,
+                ),
+              )
+            else if (filtered.isEmpty)
+              const SliverFillRemaining(
+                hasScrollBody: false,
+                child: EmptyWidget(
+                  icon: Icons.search_off_rounded,
+                  text: 'لا توجد نتائج لبحثك',
+                  hint: 'جرّب كلمة بحث أخرى أو امسح البحث لعرض كل المنتجات',
+                ),
+              )
+            else
+              ProductsWidget(products: filtered, asSliver: true),
           ],
         ),
       ),
