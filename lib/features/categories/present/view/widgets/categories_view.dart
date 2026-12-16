@@ -59,51 +59,67 @@ class _CategoriesViewState extends State<CategoriesView> {
                 : items.where((item) {
                     return item.name.toLowerCase().contains(query);
                   }).toList();
+            // العنوان وبطاقات الإحصائيات والبحث داخل نفس التمرير كـ
+            // slivers، فتتلاشى مع التمرير وتأخذ القائمة المساحة الكاملة.
             return Center(
               child: ConstrainedBox(
                 constraints: const BoxConstraints(maxWidth: 1200),
-                child: Column(
-                  children: [
-                    CategoriesHeader(
-                      count: items.length,
-                      onAdd: () {
-                        return _openUpsert(context);
-                      },
-                    ),
-                    if (items.isNotEmpty) CategoriesKpiStrip(categories: items),
-                    if (items.isNotEmpty)
-                      CategoriesSearchField(
-                        onChanged: (value) {
-                          setState(() {
-                            _query = value;
-                          });
+                child: CustomScrollView(
+                  slivers: [
+                    SliverToBoxAdapter(
+                      child: CategoriesHeader(
+                        count: items.length,
+                        onAdd: () {
+                          return _openUpsert(context);
                         },
                       ),
-                    Expanded(
-                      child: items.isEmpty
-                          ? EmptyWidget(
-                              icon: Icons.category_outlined,
-                              text: 'لا توجد تصنيفات بعد',
-                              hint: 'أنشئ تصنيفات مثل "وجبات رئيسية" و"مشروبات" لتنظيم المنيو',
-                              actionText: 'إضافة تصنيف',
-                              onAction: () {
-                                return _openUpsert(context);
-                              },
-                            )
-                          : filtered.isEmpty
-                          ? const EmptyWidget(
-                              icon: Icons.search_off_rounded,
-                              text: 'لا توجد نتائج لبحثك',
-                              hint: 'جرّب كلمة بحث أخرى أو امسح البحث لعرض كل التصنيفات',
-                            )
-                          : ListView.builder(
-                              padding: .fromLTRB(0, 4.h, 0, 24.h),
-                              itemCount: filtered.length,
-                              itemBuilder: (context, index) {
-                                return CategoryCard(category: filtered[index]);
-                              },
-                            ),
                     ),
+                    if (items.isNotEmpty)
+                      SliverToBoxAdapter(
+                        child: CategoriesKpiStrip(categories: items),
+                      ),
+                    if (items.isNotEmpty)
+                      SliverToBoxAdapter(
+                        child: CategoriesSearchField(
+                          onChanged: (value) {
+                            setState(() {
+                              _query = value;
+                            });
+                          },
+                        ),
+                      ),
+                    if (items.isEmpty)
+                      SliverFillRemaining(
+                        hasScrollBody: false,
+                        child: EmptyWidget(
+                          icon: Icons.category_outlined,
+                          text: 'لا توجد تصنيفات بعد',
+                          hint: 'أنشئ تصنيفات مثل "وجبات رئيسية" و"مشروبات" لتنظيم المنيو',
+                          actionText: 'إضافة تصنيف',
+                          onAction: () {
+                            return _openUpsert(context);
+                          },
+                        ),
+                      )
+                    else if (filtered.isEmpty)
+                      const SliverFillRemaining(
+                        hasScrollBody: false,
+                        child: EmptyWidget(
+                          icon: Icons.search_off_rounded,
+                          text: 'لا توجد نتائج لبحثك',
+                          hint: 'جرّب كلمة بحث أخرى أو امسح البحث لعرض كل التصنيفات',
+                        ),
+                      )
+                    else
+                      SliverPadding(
+                        padding: .fromLTRB(0, 4.h, 0, 24.h),
+                        sliver: SliverList.builder(
+                          itemCount: filtered.length,
+                          itemBuilder: (context, index) {
+                            return CategoryCard(category: filtered[index]);
+                          },
+                        ),
+                      ),
                   ],
                 ),
               ),
