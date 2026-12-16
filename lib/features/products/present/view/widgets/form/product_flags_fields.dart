@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'package:alzefr_dash/core/di/dependency_injection.dart';
 import 'package:alzefr_dash/core/utils/extensions/theme_ext.dart';

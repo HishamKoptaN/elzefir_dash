@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// نافذة تأكيد موحّدة قبل حذف أي عنصر من الداشبورد.
 Future<bool> confirmDelete(BuildContext context, String name) async {

@@ -1,4 +1,5 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:flutter/material.dart' as legacy;
 import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
@@ -55,6 +56,15 @@ class CustomPhoneFormField extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colorScheme = context.colorScheme;
+    return MaterialUiCompatibilityBridge(
+      child: legacy.Material(
+        type: legacy.MaterialType.transparency,
+        child: _buildPhoneInput(colorScheme),
+      ),
+    );
+  }
+
+  Widget _buildPhoneInput(ColorScheme colorScheme) {
     return PhoneInput(
       initialValue: initialValue,
       enabled: enabled,
@@ -68,7 +78,7 @@ class CustomPhoneFormField extends StatelessWidget {
       shouldFormat: shouldFormat,
       flagShape: flagShape,
       defaultCountry: defaultCountry,
-      decoration: (decoration ?? const InputDecoration()).copyWith(
+      decoration: _toLegacyDecoration(decoration).copyWith(
         hintText: 'رقم الهاتف',
         hintTextDirection: TextDirection.rtl,
         prefixIcon: FaIcon(FontAwesomeIcons.phone, size: 20.r),
@@ -78,13 +88,28 @@ class CustomPhoneFormField extends StatelessWidget {
       autovalidateMode: autovalidateMode,
       focusNode: focusNode,
       validator: buildPhoneValidator(),
-      countrySelectorNavigator: buildPhoneCountryNavigator(colorScheme),
+      countrySelectorNavigator: buildPhoneCountryNavigator(
+        colorScheme.primary,
+      ),
       keyboardType: keyboardType,
       inputFormatters:
           inputFormatters ??
           [FilteringTextInputFormatter.allow(RegExp(r'^[0-9+\-\s\(\)]+$'))],
-      countryCodeStyle: countryCodeStyle ?? buildPhoneTextStyle(colorScheme),
-      style: style ?? buildPhoneTextStyle(colorScheme),
+      countryCodeStyle:
+          countryCodeStyle ?? buildPhoneTextStyle(colorScheme.onSurface),
+      style: style ?? buildPhoneTextStyle(colorScheme.onSurface),
     );
   }
+}
+
+/// يحوّل الزخرفة من واجهة material_ui إلى الواجهة القديمة التي تتوقعها حزمة phone_input.
+legacy.InputDecoration _toLegacyDecoration(InputDecoration? decoration) {
+  return legacy.InputDecoration(
+    hintText: decoration?.hintText,
+    hintTextDirection: decoration?.hintTextDirection,
+    prefixIcon: decoration?.prefixIcon,
+    suffixIcon: decoration?.suffixIcon,
+    contentPadding: decoration?.contentPadding,
+    isDense: decoration?.isDense,
+  );
 }

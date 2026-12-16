@@ -2,7 +2,7 @@ import 'package:alzefr_dash/features/categories/domain/entities/categories_res_e
 import 'package:alzefr_dash/features/products/domain/entities/product_entity.dart';
 import 'package:alzefr_dash/features/products/present/view/products_widget.dart';
 import 'package:alzefr_dash/features/products/present/view/widgets/list/products_content.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'dashboard_test_app.dart';

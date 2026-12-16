@@ -7,7 +7,7 @@ import 'package:alzefr_dash/features/products/domain/entities/product_entity.dar
 import 'package:alzefr_dash/features/products/present/blocs/bloc/products_bloc.dart';
 import 'package:alzefr_dash/features/products/present/view/products_view.dart';
 import 'package:alzefr_dash/features/products/present/view/products_widget.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import '../support/fake_use_cases.dart';

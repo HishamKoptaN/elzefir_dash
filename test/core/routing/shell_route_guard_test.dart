@@ -5,7 +5,7 @@ import 'package:alzefr_dash/core/routing/middlewares/guards/app_guards.dart';
 import 'package:alzefr_dash/features/auth/auth/domain/repo/auth_repo.dart';
 import 'package:alzefr_dash/features/auth/auth/domain/usecases/auth_use_casees.dart';
 import 'package:alzefr_dash/features/auth/auth/present/blocs/auth_bloc/auth_bloc.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 

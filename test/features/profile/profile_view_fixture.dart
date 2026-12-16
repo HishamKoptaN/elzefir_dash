@@ -10,7 +10,7 @@ import 'package:alzefr_dash/features/profile/domain/use_cases/profile_use_cases.
 import 'package:alzefr_dash/features/profile/present/bloc/profile_bloc.dart';
 import 'package:alzefr_dash/features/profile/present/views/profile_view.dart';
 import 'package:event_bus/event_bus.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:form_inputs/form_inputs.dart';
 
