@@ -4,8 +4,9 @@ import '../domain/service_entity.dart';
 import '../domain/services_repo.dart';
 
 class FirestoreServicesRepo implements ServicesRepo {
-  FirestoreServicesRepo({FirebaseFirestore? firestore})
-    : _firestore = firestore;
+  // الحقل خاص والوسيط العام يحمل اسماً مختلفاً، فلا يمكن استخدام initializing formal.
+  // ignore: prefer_initializing_formals
+  FirestoreServicesRepo({FirebaseFirestore? firestore}) : _firestore = firestore;
 
   final FirebaseFirestore? _firestore;
 
