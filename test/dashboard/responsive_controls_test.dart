@@ -1,7 +1,7 @@
 import 'package:alzefr_dash/features/products/present/view/widgets/list/products_search_field.dart';
 import 'package:alzefr_dash/features/working_hours/domain/working_hours.dart';
 import 'package:alzefr_dash/features/working_hours/present/widgets/days/working_day_row.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter_test/flutter_test.dart';
 
