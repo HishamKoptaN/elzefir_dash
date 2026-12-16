@@ -1,6 +1,6 @@
 import 'package:alzefr_dash/features/products/present/blocs/product_upsert_bloc/product_upsert_bloc.dart';
 import 'package:alzefr_dash/features/products/present/view/widgets/form/product_upsert_form.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'category_form_fixture.dart';
