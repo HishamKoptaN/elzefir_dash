@@ -1,7 +1,6 @@
 import 'package:country_picker/country_picker.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import 'core/di/dependency_injection.dart';
@@ -32,11 +31,9 @@ class AlzafrDash extends StatelessWidget {
               darkTheme: AppTheme.darkTheme,
               locale: const Locale('ar'),
               supportedLocales: [Locale('ar', 'EG')],
-              localizationsDelegates: const [
+              localizationsDelegates: [
                 CountryLocalizations.delegate,
-                GlobalMaterialLocalizations.delegate,
-                GlobalWidgetsLocalizations.delegate,
-                GlobalCupertinoLocalizations.delegate,
+                ...GlobalMaterialLocalizations.delegates,
               ],
               localeResolutionCallback: (locale, supportedLocales) {
                 if (locale != null) {
