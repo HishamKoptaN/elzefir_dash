@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import '../../domain/service_entity.dart';
 import '../blocs/services_cubit.dart';
@@ -49,36 +50,45 @@ class ServicesContent extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final state = context.watch<ServicesCubit>().state;
+    // العنوان داخل نفس التمرير كـ sliver، فيتلاشى مع التمرير وتأخذ
+    // القائمة المساحة الكاملة بدلاً من حجز صف العنوان ثابتاً أعلى الشاشة.
     return Padding(
-      padding: const EdgeInsets.all(16),
-      child: Column(
-        children: [
-          Row(
-            children: [
-              const Expanded(child: Text('خدمات التسوية')),
-              FilledButton.icon(
-                onPressed: () => _openForm(context),
-                icon: const Icon(Icons.add),
-                label: const Text('إضافة خدمة'),
-              ),
-            ],
+      padding: .all(16.r),
+      child: CustomScrollView(
+        slivers: [
+          SliverToBoxAdapter(
+            child: Row(
+              children: [
+                const Expanded(child: Text('خدمات التسوية')),
+                FilledButton.icon(
+                  onPressed: () => _openForm(context),
+                  icon: const Icon(Icons.add),
+                  label: const Text('إضافة خدمة'),
+                ),
+              ],
+            ),
           ),
-          const SizedBox(height: 16),
+          const SliverToBoxAdapter(child: SizedBox(height: 16)),
           if (state.status == ServicesStatus.loading)
-            const CircularProgressIndicator()
+            const SliverFillRemaining(
+              hasScrollBody: false,
+              child: Center(child: CircularProgressIndicator()),
+            )
           else if (state.status == ServicesStatus.failure)
-            Text('تعذر تحميل الخدمات: ${state.error}')
+            SliverToBoxAdapter(
+              child: Text('تعذر تحميل الخدمات: ${state.error}'),
+            )
           else if (state.services.isEmpty)
-            const Text('لا توجد خدمات بعد')
+            const SliverToBoxAdapter(child: Text('لا توجد خدمات بعد'))
           else
-            Expanded(child: _list(context, state.services)),
+            _list(context, state.services),
         ],
       ),
     );
   }
 
   Widget _list(BuildContext context, List<ServiceEntity> services) {
-    return ListView.builder(
+    return SliverList.builder(
       itemCount: services.length,
       itemBuilder: (context, index) {
         final service = services[index];
