@@ -5,7 +5,7 @@ import 'package:alzefr_dash/features/auth/sign_up/domain/repo/sign_up_repo.dart'
 import 'package:alzefr_dash/features/auth/sign_up/domain/use_cases/sign_up_use_cases.dart';
 import 'package:alzefr_dash/features/auth/sign_up/present/bloc/sign_up_bloc.dart';
 import 'package:alzefr_dash/features/auth/sign_up/present/views/email_view.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import '../../dashboard/dashboard_test_app.dart';
