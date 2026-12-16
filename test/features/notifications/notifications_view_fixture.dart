@@ -4,7 +4,7 @@ import 'package:alzefr_dash/features/notifications/domain/repo/notifications_rep
 import 'package:alzefr_dash/features/notifications/domain/usecases/notifications_use_cases.dart';
 import 'package:alzefr_dash/features/notifications/present/bloc/notifications_bloc.dart';
 import 'package:alzefr_dash/features/notifications/present/view/notifications_view.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_test/flutter_test.dart';
 

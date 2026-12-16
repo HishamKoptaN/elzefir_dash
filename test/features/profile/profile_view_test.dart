@@ -1,7 +1,7 @@
 import 'package:alzefr_dash/core/errors/models/error_info.dart';
 import 'package:alzefr_dash/core/networking/api_result.dart';
 import 'package:alzefr_dash/core/widgets/feedback/error_content_widget.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'profile_view_fixture.dart';
