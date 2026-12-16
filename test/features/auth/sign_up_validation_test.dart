@@ -2,7 +2,7 @@ import 'package:alzefr_dash/core/errors/models/error_info.dart';
 import 'package:alzefr_dash/core/networking/api_result.dart';
 import 'package:alzefr_dash/features/auth/sign_up/domain/entities/sign_up_req_entity.dart';
 import 'package:alzefr_dash/features/auth/sign_up/present/bloc/sign_up_bloc.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:form_inputs/form_inputs.dart';
 

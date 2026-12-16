@@ -1,7 +1,7 @@
 import 'package:alzefr_dash/features/home/present/widgets/footer/footer_desk_layout.dart';
 import 'package:alzefr_dash/features/home/present/widgets/footer/footer_mobile_layout.dart';
 import 'package:alzefr_dash/features/home/present/widgets/footer/footer_widget.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import '../../dashboard/dashboard_test_app.dart';
