@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../../working_hours/present/widgets/working_hours_status_badge.dart';
 import 'widgets/footer/footer_widget.dart';
