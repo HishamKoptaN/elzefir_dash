@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'navigation/custom_app_bar.dart';
 
 class CustomScaffold extends StatelessWidget {
