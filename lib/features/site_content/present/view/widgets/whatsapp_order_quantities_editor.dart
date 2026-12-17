@@ -11,7 +11,8 @@ class WhatsAppOrderQuantitiesEditor extends StatelessWidget {
 
   static const settingKey = 'whatsapp_order_quantities';
   static const defaultLines =
-      'ثمن كيلو | 0.125\nنص كيلو | 0.5\nكيلو | 1\nاتنين كيلو | 2';
+      'ثمن كيلو | 0.125\nنص كيلو | 0.5\nكيلو | 1\n'
+      'كيلو ونص | 1.5\nاتنين كيلو | 2\nاتنين كيلو ونص | 2.5';
 
   final SiteContentController controller;
 
