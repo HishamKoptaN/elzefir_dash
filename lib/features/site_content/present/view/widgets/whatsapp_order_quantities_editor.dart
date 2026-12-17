@@ -10,6 +10,7 @@ class WhatsAppOrderQuantitiesEditor extends StatelessWidget {
   const WhatsAppOrderQuantitiesEditor({super.key, required this.controller});
 
   static const settingKey = 'whatsapp_order_quantities';
+  static const fishAverageWeightKey = 'fish_average_weight_kg';
   static const defaultLines =
       'ثمن كيلو | 0.125\nنص كيلو | 0.5\nكيلو | 1\n'
       'كيلو ونص | 1.5\nاتنين كيلو | 2\nاتنين كيلو ونص | 2.5';
@@ -35,6 +36,17 @@ class WhatsAppOrderQuantitiesEditor extends StatelessWidget {
           style: context.textTheme.bodySmall?.copyWith(
             color: context.colorScheme.onSurface.withValues(alpha: 0.6),
           ),
+        ),
+        CustomTextFormField(
+          width: .infinity,
+          initialValue: controller.valueOf(fishAverageWeightKey),
+          keyboardType: const TextInputType.numberWithOptions(decimal: true),
+          decoration: const InputDecoration(
+            labelText: 'متوسط وزن السمكة الواحدة بالكيلو',
+            hintText: '0.5',
+          ),
+          onChanged: (value) =>
+              controller.setValue(fishAverageWeightKey, value),
         ),
       ],
     );
