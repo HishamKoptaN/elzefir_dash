@@ -31,3 +31,17 @@ jobs:
       pull-requests: write
     uses: HishamKoptaN/ci_cd_pipeline/.github/workflows/50-firebase-hosting.yml@prod
     secrets: inherit
+  # فحص بناء Windows للبيئتين، لأنه منصة مستهدفة لهذا المشروع.
+  windows_build:
+    if: github.ref_name == 'dev' || github.ref_name == 'prod'
+    runs-on: windows-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v7
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version-file: pubspec.yaml
+          channel: "stable"
+          cache: true
+      - run: flutter pub get
+      - run: flutter build windows --release --dart-define=ENV=${{ github.ref_name }}
